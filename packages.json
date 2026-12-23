@@ -40,5 +40,11 @@
   "tag": "phosphor-react-v0.1.0",
   "file": "phosphor-react-0.1.0-1.el10.x86_64.rpm",
   "sha256": "a11af21005e32e386bf6007c7481c56777159e077afdfbe0b327a6a075b48c8e"
+ },
+ {
+  "app": "pt",
+  "tag": "pt-v0.2.1",
+  "file": "phosphor-terminal-0.2.1-1.el10.x86_64.rpm",
+  "sha256": "d385cb9b79ba699521fb9c8ec9461748fca2769dc43603ebdcd3f58515c78f5c"
  }
 ]
