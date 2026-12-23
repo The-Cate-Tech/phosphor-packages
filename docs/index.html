@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phosphor apps for Rocky and Fedora</title>
+<meta name="description" content="Add one repository, and your software store shows, installs and updates the Phosphor apps.">
+<style>
+body{background:#0e1014;color:#c4c9d4;font:17px/1.6 system-ui,sans-serif;max-width:46rem;margin:0 auto;padding:2.5rem 1rem 4rem}
+h1{color:#33ff8a;line-height:1.2;margin:0 0 .5rem}h2{color:#e8ebf2;margin:2.5rem 0 .5rem}a{color:#8ab4ff}small{color:#8b93a5}
+code,pre{font-family:ui-monospace,monospace;font-size:.9em;background:#1a1e27;border-radius:6px}code{padding:.15rem .4rem;overflow-wrap:anywhere}
+.cmd{position:relative}pre{padding:1rem 5rem 1rem 1rem;white-space:pre-wrap;overflow-wrap:anywhere;margin:.75rem 0}
+button{position:absolute;top:.6rem;right:.6rem;background:#17613c;color:#fff;border:0;border-radius:6px;padding:.45rem .8rem;font:inherit;font-size:.85rem;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid #8ab4ff;outline-offset:2px}
+ul.apps{list-style:none;padding:0}ul.apps li{display:flex;gap:1rem;align-items:flex-start;padding:1rem 0;border-top:1px solid #1f2430}img{flex:none}
+</style></head><body>
+<h1>Phosphor apps</h1>
+<p>Free, open source, no telemetry. Add this repository once and the apps appear in GNOME Software next to
+everything else, where you can install them and get their updates. For Rocky, AlmaLinux and RHEL 10, and Fedora, on 64-bit PCs.</p>
+
+<h2>Add it</h2>
+<p>Paste this into a terminal:</p>
+<div class="cmd"><pre>sudo dnf install https://the-cate-tech.github.io/phosphor-packages/phosphor-repo.rpm</pre></div>
+<p>Now open <strong>Software</strong> and search for <strong>Phosphor</strong>. The first time, it can take a few minutes to
+fetch the list. If Software was already open, run <code>gnome-software --quit</code> and open it again.</p>
+
+<h2>Or install everything at once</h2>
+<p>After adding it, on any Rocky, Alma, RHEL or Fedora computer:</p>
+<div class="cmd"><pre>sudo dnf install @phosphor</pre></div>
+<p>The first time, dnf shows the signing key and asks. Answer <strong>y</strong> if the fingerprint is this one:</p>
+<pre>C3D7 92DC E6E6 6F95 487A 5D27 BC3F 4AFE A53D 7305</pre>
+
+<h2>The apps</h2>
+<ul class="apps"><li>Nothing yet: the first apps are on their way.</li></ul>
+
+<h2>Updates</h2>
+<p>They arrive with your other updates, in Software or with <code>sudo dnf upgrade</code>. The apps never check for updates
+themselves. To go back one version: <code>sudo dnf downgrade</code> and the package name.</p>
+
+<h2>Remove it</h2>
+<p>The apps stay installed; they just stop updating.</p>
+<div class="cmd"><pre>sudo dnf remove phosphor-repo</pre></div>
+
+<p><a href="https://github.com/The-Cate-Tech/phosphor-packages">How this repository is built and signed</a></p>
+<script>
+document.querySelectorAll(".cmd").forEach(function (box) {
+  var b = document.createElement("button"); b.textContent = "Copy";
+  b.onclick = function () { navigator.clipboard.writeText(box.querySelector("pre").textContent).then(function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1500); }); };
+  box.appendChild(b);
+});
+</script>
+</body></html>

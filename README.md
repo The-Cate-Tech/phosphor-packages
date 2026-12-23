@@ -1,0 +1,44 @@
+# Phosphor packages
+
+One command, and the Phosphor apps show up in GNOME Software on Rocky, AlmaLinux and RHEL 10 and on Fedora
+(64-bit PCs), where you can install them and get their updates.
+
+```
+sudo dnf install https://the-cate-tech.github.io/phosphor-packages/phosphor-repo.rpm
+```
+
+Then open **Software** and search for **Phosphor**. If Software was already open, run `gnome-software --quit` and open
+it again. The first time, it can take a few minutes to fetch the list.
+
+Or install every app at once:
+
+```
+sudo dnf install @phosphor
+```
+
+The first time, `dnf` shows the signing key and asks whether to trust it. Answer `y` if its fingerprint is the one in
+[KEY-FINGERPRINT](KEY-FINGERPRINT).
+
+**The list of apps, with pictures of their icons:** https://the-cate-tech.github.io/phosphor-packages
+
+- **Updates** come with your other updates, in Software or with `sudo dnf upgrade`. The apps never check for updates
+  themselves. Your system does, and that asks GitHub for the list of packages like any other repository.
+- **Go back one version:** `sudo dnf downgrade` and the package name.
+- **Stop using it:** `sudo dnf remove phosphor-repo`. The apps stay installed.
+
+## For the maintainer
+
+```
+./phosphor-packages setup            once
+./phosphor-packages audit FILE.rpm   is this package ready for the store?
+./phosphor-packages add phosphor-files
+./phosphor-packages check
+```
+
+`phosphor-release APP --publish` runs `add` by itself. What a package needs: [STANDARDS.md](STANDARDS.md).
+Why it works this way: [DECISIONS.md](DECISIONS.md).
+
+## Licence
+
+This repository's own files are GPL-3.0-or-later, except the store listings in `listings/`, which are CC0-1.0 as each
+file says. Every app has its own licence, stated in its package and shown in the store.

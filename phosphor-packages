@@ -1,0 +1,542 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Dennis Godowsky
+"""phosphor-packages - the update repository for the Phosphor apps.
+
+  phosphor-packages setup             once: tools, signing key, GitHub repository, web page
+  phosphor-packages add APP [APP...]  put the newest published release of an app in the repository
+  phosphor-packages add-all           the same for every Cate-Tech app that has a published RPM
+  phosphor-packages audit FILE.rpm    does this package meet the app store and install standards?
+  phosphor-packages check             look at the public repository the way a user's computer does
+
+What `add` does: takes the RPM from the app's published GitHub release (or, before there is one,
+from its newest `rpm-VERSION` branch), checks it against the SHA256SUMS beside it, checks its store
+listing and that a standard Rocky can install it, signs a copy, uploads the copy to this repository's own releases, then
+rebuilds and signs the index and pushes it. The app's own release is never changed.
+The index is a few small files on GitHub Pages; the RPMs are too big for that, so the index
+points at the release files.
+"""
+
+import base64
+import fnmatch
+import gzip
+import html
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import urllib.request
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+import store  # noqa: E402  (store.py, beside this file)
+
+ORG = os.environ.get("PHOSPHOR_ORG", "The-Cate-Tech")
+NAME = "phosphor-packages"
+HERE = Path(os.environ.get("PHOSPHOR_REPO_DIR", Path(__file__).resolve().parent))
+CACHE = Path(os.environ.get("PHOSPHOR_REPO_CACHE", Path.home() / ".cache" / NAME))
+SITE = os.environ.get("PHOSPHOR_REPO_SITE", f"https://{ORG.lower()}.github.io/{NAME}")
+FILES = os.environ.get("PHOSPHOR_REPO_FILES", f"https://github.com/{ORG}/{NAME}/releases/download")
+KEY_NAME = "Phosphor Packages (Cate-Tech)"
+KEY_MAIL = "328848235+The-Cate-Tech@users.noreply.github.com"
+WEB, LIST = HERE / "docs", HERE / "packages.json"
+LISTINGS = HERE / "listings"   # better store listings for packages that were published with a thin one
+SETUP = "phosphor-repo"     # the small package people install once: this repository's address and key
+SETUP_VERSION = "1"         # raise it when SPEC or REPO below change
+KEEP = 2                # versions of each app in the index, so `dnf downgrade` works
+
+
+REPO = f"""[phosphor]
+name=Phosphor apps (Cate-Tech)
+baseurl={SITE}/rpm
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-phosphor
+metadata_expire=6h
+skip_if_unavailable=1
+enabled_metadata=1
+"""
+
+# The key has to be a file on the computer: with a web address in gpgkey, PackageKit (the part of
+# GNOME Software that reads repositories) skips a repository whose index is signed, and says nothing.
+SPEC = f"""Name:           {SETUP}
+Version:        {SETUP_VERSION}
+Release:        1
+Summary:        Adds the Phosphor apps to dnf and to your software store
+License:        GPL-3.0-or-later
+URL:            https://github.com/{ORG}/{NAME}
+BuildArch:      noarch
+
+%description
+The address and signing key of the Phosphor repository. With it installed, dnf, GNOME Software and
+KDE Discover show, install and update the Phosphor apps. Remove it to stop.
+
+%install
+install -Dm644 %{{srcdir}}/phosphor.repo %{{buildroot}}%{{_sysconfdir}}/yum.repos.d/phosphor.repo
+install -Dm644 %{{srcdir}}/key %{{buildroot}}%{{_sysconfdir}}/pki/rpm-gpg/RPM-GPG-KEY-phosphor
+install -Dm644 %{{srcdir}}/LICENSE %{{buildroot}}%{{_licensedir}}/%{{name}}/LICENSE
+
+%files
+%license %{{_licensedir}}/%{{name}}/LICENSE
+%config(noreplace) %{{_sysconfdir}}/yum.repos.d/phosphor.repo
+%{{_sysconfdir}}/pki/rpm-gpg/RPM-GPG-KEY-phosphor
+"""
+
+
+class Stop(Exception):
+    pass
+
+
+def say(text):
+    print(f"\033[1;32m==>\033[0m {text}", flush=True)
+
+
+def run(*args, quiet=False, check=True, **kw):
+    r = subprocess.run([str(a) for a in args], text=True, stdout=subprocess.PIPE if quiet else None,
+                       stderr=subprocess.PIPE if quiet else None, **kw)
+    if check and r.returncode:
+        raise Stop(f"this command failed: {' '.join(map(str, args))}" + (f"\n{r.stderr.strip()}" if quiet and r.stderr else ""))
+    return r
+
+
+def out(*args, **kw):
+    return run(*args, quiet=True, **kw).stdout.strip()
+
+
+def sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        while block := f.read(1 << 20):
+            h.update(block)
+    return h.hexdigest()
+
+
+# ---- the key --------------------------------------------------------------------------
+
+
+def fingerprint():
+    """The signing key recorded in this repository, which must also be on this computer."""
+    f = HERE / "KEY-FINGERPRINT"
+    if not f.exists():
+        raise Stop("there is no signing key yet. Run:  phosphor-packages setup")
+    fpr = f.read_text().strip()
+    if run("gpg", "--batch", "--list-secret-keys", fpr, quiet=True, check=False).returncode:
+        raise Stop(f"the signing key {fpr} isn't on this computer. Import your backup of it first.")
+    return fpr
+
+
+def find_key():
+    r = run("gpg", "--batch", "--with-colons", "--list-secret-keys", f"={KEY_NAME} <{KEY_MAIL}>", quiet=True, check=False)
+    lines = r.stdout.splitlines()
+    found = [lines[i + 1].split(":")[9] for i, l in enumerate(lines) if l.startswith("sec:") and lines[i + 1].startswith("fpr:")]
+    if len(found) > 1:
+        raise Stop("there is more than one Phosphor signing key here. Put the right fingerprint in KEY-FINGERPRINT.")
+    return found[0] if found else None
+
+
+def signed_by(rpm, fpr):
+    """Is this RPM intact and signed by our key? Uses a throwaway key store with only our key."""
+    with tempfile.TemporaryDirectory() as d:
+        run("rpmkeys", "--dbpath", d, "--import", WEB / "RPM-GPG-KEY-phosphor", quiet=True)
+        r = run("rpmkeys", "--dbpath", d, "--checksig", "--verbose", rpm, quiet=True, check=False)
+    text = r.stdout + r.stderr
+    return r.returncode == 0 and "NOKEY" not in text and bool(re.search(rf"signature.*{fpr[-8:]}.*OK", text, re.I | re.S))
+
+
+def sign(rpm, fpr):
+    run("rpmsign", "--define", f"_gpg_name {fpr}", "--define", f"_openpgp_sign_id {fpr}", "--addsign", rpm)
+    if not signed_by(rpm, fpr):
+        raise Stop(f"signing {rpm.name} didn't work")
+
+
+# ---- packages -------------------------------------------------------------------------
+
+
+def load():
+    return json.loads(LIST.read_text()) if LIST.exists() else []
+
+
+def newest_release(app):
+    r = run("gh", "release", "view", "--repo", f"{ORG}/{app}", "--json", "tagName,isDraft,assets", quiet=True, check=False)
+    return json.loads(r.stdout) if r.returncode == 0 else None
+
+
+def wanted_rpm(release):
+    names = [a["name"] for a in release["assets"]]
+    rpms = [n for n in names if fnmatch.fnmatch(n, "*.x86_64.rpm") or fnmatch.fnmatch(n, "*.noarch.rpm")]
+    rpms = [n for n in rpms if "debuginfo" not in n and "debugsource" not in n]
+    sums = [n for n in names if "SHA256SUMS" in n and not n.endswith((".asc", ".sig"))]
+    # The same package under a second name without a version (Lin2Win does this) goes in once.
+    rpms = [n for n in rpms if re.search(r"-\d", n)]
+    return rpms, sums
+
+
+def branch_release(app):
+    """An RPM on a branch called rpm-VERSION, for an app that isn't on its Releases page yet."""
+    r = run("gh", "api", f"repos/{ORG}/{app}/git/matching-refs/heads/rpm-", quiet=True, check=False)
+    heads = [x["ref"].removeprefix("refs/heads/") for x in json.loads(r.stdout)] if r.returncode == 0 else []
+    if not heads:
+        return None
+    head = max(heads, key=lambda h: [int(n) for n in re.findall(r"\d+", h)])
+    files = json.loads(out("gh", "api", f"repos/{ORG}/{app}/contents?ref={head}"))
+    return {"tagName": "v" + head.removeprefix("rpm-"), "isDraft": False, "branch": head, "assets": files}
+
+
+def download(app, release, names, into):
+    if "branch" not in release:
+        run("gh", "release", "download", release["tagName"], "--repo", f"{ORG}/{app}", *[a for n in names for a in ("--pattern", n)], "--dir", into)
+        return
+    for n in names:
+        sha = next(a["sha"] for a in release["assets"] if a["name"] == n)
+        blob = json.loads(out("gh", "api", f"repos/{ORG}/{app}/git/blobs/{sha}"))
+        Path(into, n).write_bytes(base64.b64decode(blob["content"]))
+
+
+def facts(rpm):
+    return run("rpm", "-qp", "--nosignature", "--qf", "%{NAME} %{VERSION}", rpm, quiet=True).stdout.split()
+
+
+def listing(rpm):
+    """(listing, errors, warnings). The app's own listing if it is good; ours from listings/ if not."""
+    name, version = facts(rpm)
+    files = CACHE / "listing" / sha256(rpm)
+    if not files.exists():
+        part = files.with_suffix(".part")
+        shutil.rmtree(part, ignore_errors=True)
+        part.mkdir(parents=True)
+        store.unpack(rpm, part)
+        os.replace(part, files)
+    own = store.Listing(files, name, version)
+    bad, soft = store.audit(own)
+    ours = LISTINGS / f"{name}.metainfo.xml"
+    if bad and ours.exists():
+        better = store.Listing(files, name, version, ours)
+        bad2, soft2 = store.audit(better)
+        if not bad2:
+            return better, [], soft2
+    return own, bad, soft
+
+
+def inspect(rpm):
+    """Prints what is wrong with a package. True if it may go in the repository."""
+    l, bad, soft = listing(rpm)
+    gone = store.missing_on_el10(rpm)
+    if gone:
+        bad = bad + [f"a standard Rocky or RHEL 10 can't install it: nothing there provides {g}" for g in gone]
+    for url in {(i.text or "").strip() for i in l.xml.findall("screenshots/screenshot/image")} if l.xml is not None else ():
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=30) as r:
+                if not r.headers.get("Content-Type", "").startswith("image/"):
+                    bad = bad + [f"this isn't a picture: {url}"]
+        except (OSError, ValueError) as e:
+            bad = bad + [f"a store picture doesn't open ({e}): {url}"]
+    if gone is None:
+        soft = soft + ["not checked: whether a standard Rocky can install it (this check needs to run on EL10)"]
+    for b in bad:
+        print(f"    \033[1;31mfix\033[0m   {b}")
+    for w in soft:
+        print(f"    note  {w}")
+    if not bad:
+        print(f"    \033[1;32mok\033[0m    {l.text('name')}: {l.text('summary')}")
+    return not bad
+
+
+def fetch(entry):
+    """The signed RPM of one entry, from the cache or from our own release, always checked."""
+    path = CACHE / entry["file"]
+    if not (path.exists() and sha256(path) == entry["sha256"]):
+        CACHE.mkdir(parents=True, exist_ok=True)
+        say(f"Getting {entry['file']} back")
+        run("gh", "release", "download", entry["tag"], "--repo", f"{ORG}/{NAME}", "--pattern", entry["file"], "--dir", CACHE, "--clobber")
+        if sha256(path) != entry["sha256"]:
+            raise Stop(f"{entry['file']} on GitHub is not the file we signed. Don't publish anything until you know why.")
+    return path
+
+
+def add(app, fpr, packages):
+    """Returns True if something new went in."""
+    release = newest_release(app)
+    if not release or release["isDraft"] or not wanted_rpm(release)[0]:
+        release = branch_release(app) or release
+    if not release or release["isDraft"]:
+        print(f"    {app}: no published release, skipped")
+        return False
+    rpms, sums = wanted_rpm(release)
+    if not rpms or not sums:
+        print(f"    {app}: {release['tagName']} has no {'RPM' if not rpms else 'SHA256SUMS'}, skipped")
+        return False
+    changed = False
+    for name in rpms:
+        if any(p["file"] == name for p in packages):
+            print(f"    {app}: {name} is already in the repository")
+            continue
+        tag = f"{app}-{release['tagName']}"
+        CACHE.mkdir(parents=True, exist_ok=True)
+        ready = CACHE / name
+        # A copy signed in an earlier, interrupted run is used again.
+        if not (ready.exists() and signed_by(ready, fpr)):
+            with tempfile.TemporaryDirectory(dir=CACHE) as d:
+                say(f"Downloading {name} from {app} {release['tagName']}")
+                download(app, release, (name, sums[0]), d)
+                wanted = {l.split()[-1].lstrip("*"): l.split()[0] for l in Path(d, sums[0]).read_text().splitlines() if len(l.split()) >= 2}
+                if wanted.get(name) != sha256(Path(d, name)):
+                    raise Stop(f"{name} doesn't match the SHA256SUMS of its own release. Not using it.")
+                say(f"Checking {name} against the store and install standards")
+                if not inspect(Path(d, name)):
+                    print(f"    {name} stays out of the repository until that is fixed in {app}")
+                    continue
+                say(f"Signing {name}  (it may ask for the key's passphrase)")
+                sign(Path(d, name), fpr)
+                os.replace(Path(d, name), ready)
+        if run("gh", "release", "view", tag, "--repo", f"{ORG}/{NAME}", quiet=True, check=False).returncode:
+            run("gh", "release", "create", tag, "--repo", f"{ORG}/{NAME}", "--latest=false", "--title", f"{app} {release['tagName']}",
+                "--notes", f"Signed RPM of {app} {release['tagName']} for the Phosphor repository. Notes and other downloads: "
+                f"https://github.com/{ORG}/{app}" + ("" if "branch" in release else f"/releases/tag/{release['tagName']}"), quiet=True)
+        say(f"Uploading {ready.stat().st_size / 1e6:.0f} MB. GitHub's tool shows no progress; let it finish.")
+        run("gh", "release", "upload", tag, "--repo", f"{ORG}/{NAME}", "--clobber", ready)
+        packages.append({"app": app, "tag": tag, "file": name, "sha256": sha256(ready)})
+        changed = True
+    return changed
+
+
+def setup_package(fpr, packages):
+    """Builds, signs and uploads the package that adds this repository to a computer."""
+    name = f"{SETUP}-{SETUP_VERSION}-1.noarch.rpm"
+    if any(p["file"] == name for p in packages):
+        return
+    CACHE.mkdir(parents=True, exist_ok=True)
+    if not ((CACHE / name).exists() and signed_by(CACHE / name, fpr)):
+        say("Building the package that adds this repository to a computer")
+        with tempfile.TemporaryDirectory(dir=CACHE) as d:
+            d = Path(d)
+            (d / "phosphor.repo").write_text(REPO)
+            (d / "s.spec").write_text(SPEC)
+            shutil.copy(WEB / "RPM-GPG-KEY-phosphor", d / "key")
+            shutil.copy(HERE / "LICENSE", d / "LICENSE")
+            run("rpmbuild", "-bb", "--define", f"_topdir {d}/rb", "--define", f"srcdir {d}", d / "s.spec", quiet=True)
+            made = d / "rb" / "RPMS" / "noarch" / name
+            sign(made, fpr)
+            os.replace(made, CACHE / name)
+    tag = f"{SETUP}-v{SETUP_VERSION}"
+    if run("gh", "release", "view", tag, "--repo", f"{ORG}/{NAME}", quiet=True, check=False).returncode:
+        run("gh", "release", "create", tag, "--repo", f"{ORG}/{NAME}", "--latest=false", "--title", f"{SETUP} {SETUP_VERSION}",
+            "--notes", f"Adds the Phosphor repository to a computer. How to use it: {SITE}", quiet=True)
+    run("gh", "release", "upload", tag, "--repo", f"{ORG}/{NAME}", "--clobber", CACHE / name)
+    packages.append({"app": SETUP, "tag": tag, "file": name, "sha256": sha256(CACHE / name)})
+
+
+# ---- the index ------------------------------------------------------------------------
+
+
+def evr_sorted(entries):
+    import functools
+    import createrepo_c as cr
+    import rpm
+
+    def key(e):
+        p = cr.package_from_rpm(str(fetch(e)))
+        return (p.epoch or "0", p.version, p.release)
+    keys = {e["file"]: key(e) for e in entries}
+    return sorted(entries, key=functools.cmp_to_key(lambda a, b: rpm.labelCompare(keys[a["file"]], keys[b["file"]])))
+
+
+def build_index(packages, fpr):
+    import createrepo_c as cr
+
+    chosen, listings = [], []
+    for group in sorted({(p["app"], re.split(r"-\d", p["file"])[0]) for p in packages}):
+        mine = [p for p in packages if (p["app"], re.split(r"-\d", p["file"])[0]) == group]
+        chosen += evr_sorted(mine)[-KEEP:]
+        if group[0] == SETUP:           # not an app; its newest version is also the download on the web page
+            shutil.copy(fetch(chosen[-1]), WEB / f"{SETUP}.rpm")
+            continue
+        entry, bad, _ = listing(fetch(chosen[-1]))
+        if bad:
+            raise Stop(f"the store listing of {chosen[-1]['file']} isn't right: {bad[0]}")
+        listings.append(entry)
+    fresh = WEB / "rpm.new"
+    shutil.rmtree(fresh, ignore_errors=True)
+    data = fresh / "repodata"
+    data.mkdir(parents=True)
+    kinds = {"primary": cr.PrimaryXmlFile, "filelists": cr.FilelistsXmlFile, "other": cr.OtherXmlFile}
+    paths = {k: data / f"{k}.xml.gz" for k in kinds}
+    files = {k: kinds[k](str(paths[k])) for k in kinds}
+    for f in files.values():
+        f.set_num_of_pkgs(len(chosen))
+    for e in chosen:
+        pkg = cr.package_from_rpm(str(fetch(e)))
+        pkg.location_href, pkg.location_base = e["file"], f"{FILES}/{e['tag']}"
+        xml = cr.xml_dump(pkg)
+        for f, part in zip(files.values(), xml):
+            f.add_chunk(part)
+    for f in files.values():
+        f.close()
+    say("Writing the app store catalogue")
+    paths["appstream"], paths["appstream-icons"] = store.catalogue(listings, data, SITE)
+    paths["group"] = data / "comps.xml"
+    paths["group"].write_text(store.group(sorted(l.package for l in listings)))
+    repomd = cr.Repomd()
+    for k, path in paths.items():
+        record = cr.RepomdRecord(k, str(path))
+        record.fill(cr.SHA256)
+        record.rename_file()            # the checksum goes in the name, so no cache mixes old and new
+        repomd.set_record(record)
+    (data / "repomd.xml").write_text(repomd.xml_dump())
+    say("Signing the index")
+    run("gpg", "--local-user", fpr, "--digest-algo", "SHA512", "--detach-sign", "--armor", "--output", data / "repomd.xml.asc", data / "repomd.xml")
+    run("gpg", "--verify", data / "repomd.xml.asc", data / "repomd.xml", quiet=True)
+    shutil.rmtree(WEB / "rpm", ignore_errors=True)
+    os.replace(fresh, WEB / "rpm")
+    LIST.write_text(json.dumps(packages, indent=1) + "\n")
+    page(listings)
+
+
+def page(listings):
+    fpr = (HERE / "KEY-FINGERPRINT").read_text().strip()
+    fpr = " ".join(fpr[i:i + 4] for i in range(0, len(fpr), 4))
+    icons = WEB / "icons"
+    shutil.rmtree(icons, ignore_errors=True)
+    icons.mkdir(parents=True)
+    rows = ""
+    for l in sorted(listings, key=lambda l: l.text("name").lower()):
+        store.png(l, 128, icons / f"{l.package}.png")
+        rows += (f'<li><img src="icons/{l.package}.png" alt="" width="56" height="56"><div><a href="{html.escape(next(u.text for u in l.xml.findall("url") if u.get("type") == "homepage"))}">'
+                 f'{html.escape(l.text("name"))}</a> <small>{html.escape(l.version)}</small><br>{html.escape(l.text("summary"))}<br><code>sudo dnf install {l.package}</code></div></li>')
+    rows = rows or "<li>Nothing yet: the first apps are on their way.</li>"
+    (WEB / ".nojekyll").write_text("")
+    (WEB / "index.html").write_text((HERE / "page.html").read_text().replace("@SITE@", SITE).replace("@FPR@", fpr).replace("@APPS@", rows).replace("@SOURCE@", f"https://github.com/{ORG}/{NAME}"))
+
+
+def push(message):
+    run("git", "-C", HERE, "add", "-A")
+    if run("git", "-C", HERE, "diff", "--cached", "--quiet", check=False).returncode:
+        run("git", "-C", HERE, "commit", "-q", "-m", message)
+    run("git", "-C", HERE, "push", "-q", "-u", "origin", "main")
+
+
+# ---- commands -------------------------------------------------------------------------
+
+
+def cmd_add(apps):
+    fpr = fingerprint()
+    unfinished = bool(out("git", "-C", HERE, "status", "--porcelain"))      # an interrupted run
+    run("git", "-C", HERE, "pull", "-q", "--ff-only", "origin", "main")
+    packages, new = load(), []
+    for app in apps:
+        if add(app, fpr, packages):
+            new.append(app)
+            LIST.write_text(json.dumps(packages, indent=1) + "\n")     # keep progress if the next one fails
+    if new or unfinished or not (WEB / "rpm" / "repodata" / "repomd.xml.asc").exists():
+        if not packages:
+            raise Stop("no published RPM found, so there is nothing to put in the repository yet")
+        setup_package(fpr, packages)
+        build_index(packages, fpr)
+        push("Add " + ", ".join(new) if new else "Finish the last update")
+        say(f"Pushed. GitHub takes a minute or two to show it: {SITE}")
+    else:
+        say("Nothing new.")
+
+
+def cmd_add_all():
+    names = json.loads(out("gh", "repo", "list", ORG, "--no-archived", "--source", "--visibility", "public", "--limit", "200", "--json", "name"))
+    cmd_add(sorted(n["name"] for n in names if n["name"] != NAME))
+
+
+def cmd_setup():
+    missing = [p for p in ("createrepo_c", "python3-createrepo_c", "python3-rpm", "rpm-sign", "rpm-build", "appstream", "gnupg2", "git-core") if run("rpm", "-q", p, quiet=True, check=False).returncode]
+    if missing:
+        say(f"Installing {', '.join(missing)}  (asks for your password)")
+        print("If dnf asks about a signing key that isn't Rocky's, answer N.")
+        run("sudo", "dnf", "install", *missing)
+    if run("gh", "auth", "status", quiet=True, check=False).returncode:
+        raise Stop("log in to GitHub first:  gh auth login")
+    record = HERE / "KEY-FINGERPRINT"
+    fpr = record.read_text().strip() if record.exists() else find_key()
+    if not fpr:
+        say("Making the signing key. Choose a strong passphrase and keep it in your password manager.")
+        run("gpg", "--quick-generate-key", f"{KEY_NAME} <{KEY_MAIL}>", "rsa4096", "sign", "never")
+        fpr = find_key()
+        if not fpr:
+            raise Stop("the key wasn't made")
+    record.write_text(fpr + "\n")
+    fingerprint()
+    WEB.mkdir(exist_ok=True)
+    (WEB / "RPM-GPG-KEY-phosphor").write_text(out("gpg", "--armor", "--export", fpr) + "\n")
+    if not (WEB / "index.html").exists():
+        page([])
+    if run("gh", "repo", "view", f"{ORG}/{NAME}", quiet=True, check=False).returncode:
+        if input(f"\nCreate the PUBLIC GitHub repository {ORG}/{NAME} now? [y/N] ").strip().lower() != "y":
+            raise Stop("nothing was put on GitHub. Run setup again when you want to.")
+        run("gh", "repo", "create", f"{ORG}/{NAME}", "--public", "--description", "Add once, and GNOME Software and dnf show, install and update the Phosphor apps on Rocky, RHEL, Alma and Fedora")
+    if not (HERE / ".git").exists():
+        run("git", "-C", HERE, "init", "-q", "-b", "main")
+    if run("git", "-C", HERE, "remote", "get-url", "origin", quiet=True, check=False).returncode:
+        run("git", "-C", HERE, "remote", "add", "origin", f"https://github.com/{ORG}/{NAME}.git")
+    push("Set up the repository")
+    if run("gh", "api", f"repos/{ORG}/{NAME}/pages", quiet=True, check=False).returncode:
+        run("gh", "api", "-X", "POST", f"repos/{ORG}/{NAME}/pages", "-f", "source[branch]=main", "-f", "source[path]=/docs", quiet=True)
+    say(f"Ready. The key's fingerprint is {fpr}")
+    print("\nBack the key up now. Without it, nobody who added the repository can get another update:\n"
+          f"  gpg --armor --export-secret-keys {fpr} > phosphor-signing-key.asc\n"
+          "Put that file somewhere offline (a USB stick, your NAS) and delete it here. Never upload it.")
+
+
+def cmd_audit(files):
+    good = [inspect(Path(f)) for f in files]
+    if not all(good):
+        raise Stop("not ready for the repository yet. The lines marked fix say what to change.")
+
+
+def cmd_check():
+    def get(path):
+        with urllib.request.urlopen(f"{SITE}/{path}", timeout=30) as r:
+            return r.read()
+    with tempfile.TemporaryDirectory() as d:
+        d = Path(d)
+        for name, path in (("key", "RPM-GPG-KEY-phosphor"), ("repomd.xml", "rpm/repodata/repomd.xml"), ("repomd.xml.asc", "rpm/repodata/repomd.xml.asc")):
+            (d / name).write_bytes(get(path))
+        (d / "home").mkdir(mode=0o700)
+        gpg = ("gpg", "--homedir", d / "home", "--batch")
+        run(*gpg, "--import", d / "key", quiet=True)
+        run(*gpg, "--verify", d / "repomd.xml.asc", d / "repomd.xml", quiet=True)
+        live = re.search(r'href="(repodata/[^"]*primary[^"]*)"', (d / "repomd.xml").read_text())[1]
+        names = re.findall(r'<location xml:base="([^"]+)" href="([^"]+)"', gzip.decompress(get("rpm/" + live)).decode())
+    say(f"The public index is signed correctly and lists {len(names)} packages")
+    bad = 0
+    for base, href in names:
+        try:
+            with urllib.request.urlopen(urllib.request.Request(f"{base}/{href}", method="HEAD"), timeout=30) as r:
+                print(f"    ok  {href}  {int(r.headers['Content-Length']) / 1e6:.0f} MB")
+        except OSError as e:
+            bad += 1
+            print(f"    MISSING  {href}  {e}")
+    if bad:
+        raise Stop(f"{bad} packages can't be downloaded")
+
+
+def main(args):
+    os.environ.setdefault("GPG_TTY", os.ttyname(0) if os.isatty(0) else "")
+    commands = {"setup": cmd_setup, "add-all": cmd_add_all, "check": cmd_check}
+    if len(args) == 1 and args[0] in commands:
+        commands[args[0]]()
+    elif len(args) >= 2 and args[0] == "add":
+        cmd_add(args[1:])
+    elif len(args) >= 2 and args[0] == "audit":
+        cmd_audit(args[1:])
+    else:
+        print(__doc__)
+        return 2
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except Stop as e:
+        print(f"\n\033[1;31mSTOPPED:\033[0m {e}")
+        sys.exit(1)

@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop">
+  <id>io.github.the_cate_tech.Pt</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Pt</name>
+  <summary>Run commands and containers</summary>
+  <description>
+    <p>
+      Pt is a terminal for Linux that works well in a world of containers, with the
+      Phosphor suite's look. It is based on Ptyxis by Christian Hergert.
+    </p>
+    <p>Pt sends nothing over the network: no telemetry, no update checks, no downloads.</p>
+    <p>Features:</p>
+    <p xml:lang="zh_CN">特性：</p>
+    <p xml:lang="uk">Можливості:</p>
+    <p xml:lang="tr">Özellikler:</p>
+    <p xml:lang="sv">Funktioner:</p>
+    <p xml:lang="sl">Zmožnosti:</p>
+    <p xml:lang="ru">Особенности:</p>
+    <p xml:lang="pt_BR">Recursos:</p>
+    <p xml:lang="nl">Functies:</p>
+    <p xml:lang="nb">Fordeler med Ptyxis:</p>
+    <p xml:lang="ka">თვისებები:</p>
+    <p xml:lang="ja">機能:</p>
+    <p xml:lang="it">Funzionalità:</p>
+    <p xml:lang="id">Fitur:</p>
+    <p xml:lang="hi">विशेषताएं:</p>
+    <p xml:lang="he">תכונות:</p>
+    <p xml:lang="fr">Fonctionnalités :</p>
+    <p xml:lang="fi">Ominaisuudet:</p>
+    <p xml:lang="fa">ویژگی‌ها:</p>
+    <p xml:lang="eu">Eginbideak:</p>
+    <p xml:lang="es">Características:</p>
+    <p xml:lang="en_GB">Features:</p>
+    <p xml:lang="de">Funktionen:</p>
+    <p xml:lang="cs">Funkce:</p>
+    <p xml:lang="be">Магчымасці:</p>
+    <ul>
+      <li>Remembers the current container when opening a new tab, with support for podman, toolbox, distrobox and more</li>
+      <li>Shows risky text before it is pasted</li>
+      <li>Covers passwords, keys and tokens it recognises while you share your screen</li>
+      <li>Phosphor CRT, Modern and Synthwave palettes built in, plus user-installable palettes</li>
+      <li>Configurable keyboard shortcuts</li>
+      <li xml:lang="zh_CN">可配置的键盘快捷键</li>
+      <li xml:lang="uk">Придатні до налаштовування клавіатурні скорочення</li>
+      <li xml:lang="tr">Yapılandırılabilir klavye kısayolları</li>
+      <li xml:lang="sv">Konfigurerbara tangentbordsgenvägar</li>
+      <li xml:lang="sl">Nastavljive tipke za bližnjice</li>
+      <li xml:lang="ru">Настраиваемые комбинации клавиш</li>
+      <li xml:lang="pt_BR">Atalhos de teclado configuráveis</li>
+      <li xml:lang="nl">Instelbare sneltoetsen</li>
+      <li xml:lang="nb">Tilpassbare tastatursnarveier</li>
+      <li xml:lang="ka">მორგებადი კლავიატურის მალსახმობები</li>
+      <li xml:lang="ja">割り当て可能なキーボード・ショートカット</li>
+      <li xml:lang="it">Scorciatoie da tastiera personalizzabili</li>
+      <li xml:lang="id">Pintasan papan ketik yang dapat dikonfigurasi</li>
+      <li xml:lang="hi">विन्यास योग्य कीबोर्ड शॉर्टकट</li>
+      <li xml:lang="fr">Raccourcis clavier configurables</li>
+      <li xml:lang="fi">Mukautettavat pikanäppäimet</li>
+      <li xml:lang="eu">Laster-tekla konfiguragarriak</li>
+      <li xml:lang="es">Atajos de teclado configurables</li>
+      <li xml:lang="en_GB">Configurable keyboard shortcuts</li>
+      <li xml:lang="de">Konfigurierbare Tastenkürzel</li>
+      <li xml:lang="cs">Nastavitelné klávesové zkratky</li>
+      <li xml:lang="be">Змяняльныя налады спалучэнняў клавіш</li>
+      <li>Preference profiles with container integration</li>
+      <li>Tabbed interface with tab overviews</li>
+      <li xml:lang="zh_CN">带有标签页概览的标签页式界面</li>
+      <li xml:lang="uk">Інтерфейс із вкладками та панелями огляду</li>
+      <li xml:lang="tr">Sekme genel görünümüne sahip sekmeli arayüz</li>
+      <li xml:lang="sv">Gränssnitt med flikar och fliköversikter</li>
+      <li xml:lang="sl">Vmesnik z zavihki s pregledi zavihkov</li>
+      <li xml:lang="ru">Интерфейс с вкладками и обзором вкладок</li>
+      <li xml:lang="pt_BR">Interface com abas e visões gerais das abas</li>
+      <li xml:lang="nl">Interface met tabbladen en tabbladoverzichten</li>
+      <li xml:lang="nb">Fanebasert oppsett med en egen faneoversikt</li>
+      <li xml:lang="ja">タブの一覧表示ができるタブ機能付きのインターフェイス</li>
+      <li xml:lang="it">Interfaccia a schede con panoramica</li>
+      <li xml:lang="id">Antarmuka tab dengan gambaran umum tab</li>
+      <li xml:lang="hi">टैब अवलोकन के साथ टैब्ड इंटरफ़ेस</li>
+      <li xml:lang="fr">Interface à onglets avec aperçus d’onglets</li>
+      <li xml:lang="fi">Välilehtiin pohjautuva käyttöliittymä ja yhteenvetonäkymä välilehdistä</li>
+      <li xml:lang="eu">Fitxadun interfazea fitxen ikuspegiarekin</li>
+      <li xml:lang="es">Interfaz de pestañas con vista previa</li>
+      <li xml:lang="en_GB">Tabbed interface with tab overviews</li>
+      <li xml:lang="de">Unterstützung von Reitern und Reiterübersichten</li>
+      <li xml:lang="cs">Rozhraní s kartami a přehledy karet</li>
+      <li>Foreground process tracking that shows when you are root or on a remote system</li>
+      <li>Transparent backgrounds, pinned tabs and saved sessions</li>
+      <li>Terminal tabs run in separate cgroups</li>
+      <li>Terminal inspector to help when writing terminal-based applications</li>
+      <li xml:lang="zh_CN">终端检查器可帮助编写基于终端的应用程序</li>
+      <li xml:lang="uk">Інспектор термінала, який допоможе у написанні заснованих на терміналі програм</li>
+      <li xml:lang="tr">Terminal tabanlı uygulamalar yazarken yardımcı olacak uçbirim denetçisi</li>
+      <li xml:lang="sv">Terminalinspektör som hjälper dig när du skriver terminalbaserade program</li>
+      <li xml:lang="sl">Terminalski inšpektor za pomoč pri pisanju terminalskih programov</li>
+      <li xml:lang="ru">Инспектор терминала для помощи при написании приложений на основе терминала</li>
+      <li xml:lang="pt_BR">Inspetor de terminal para ajudar ao escrever aplicativos baseadas de terminal</li>
+      <li xml:lang="nb">Inspektørverktøy til hjelp ved bygging av terminalbaserte apper</li>
+      <li xml:lang="ja">ターミナルベースのアプリケーションを書くときに便利な“ターミナル分析ツール”</li>
+      <li xml:lang="it">Ispettore del terminale per aiutare a scrivere applicazioni basate sul terminale</li>
+      <li xml:lang="id">Inspektur terminal untuk membantu saat menulis aplikasi berbasis terminal</li>
+      <li xml:lang="hi">टर्मिनल-आधारित अनुप्रयोग लिखते समय सहायता के लिए टर्मिनल इंस्पेक्टर</li>
+      <li xml:lang="fr">Inspecteur de terminal pour aider lors de l’écriture d’applications basées sur terminal</li>
+      <li xml:lang="fi">Päätteen tarkastelutoiminnallisuus auttaa kirjoittamaan päätepohjaisia sovelluksia</li>
+      <li xml:lang="es">El inspector de Terminal le ayuda cuando escribe aplicaciones basadas en terminal</li>
+      <li xml:lang="en_GB">Terminal inspector to help when writing terminal-based applications</li>
+      <li xml:lang="de">Terminal-Inspektor als Hilfe beim Schreiben terminalbasierter Anwendungen</li>
+      <li xml:lang="cs">Terminálový inspektor pro pomoc při psaní aplikací založených na terminálu</li>
+    </ul>
+  </description>
+  <developer id="io.github.the_cate_tech">
+    <name>Dennis Godowsky (Cate-Tech)</name>
+  </developer>
+  <url type="homepage">https://github.com/The-Cate-Tech/pt</url>
+  <url type="bugtracker">https://github.com/The-Cate-Tech/pt/issues</url>
+  <url type="vcs-browser">https://github.com/The-Cate-Tech/pt</url>
+  <translation type="gettext">pt-term</translation>
+  <launchable type="desktop-id">io.github.the_cate_tech.Pt.desktop</launchable>
+  <provides>
+    <binary>pt-term</binary>
+  </provides>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Cover passwords and keys while you share your screen</caption>
+      <image type="source" width="658" height="535">https://raw.githubusercontent.com/The-Cate-Tech/pt/main/docs/screenshots/0.2.0-hide-secrets.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>See risky text before it is pasted</caption>
+      <image type="source" width="658" height="535">https://raw.githubusercontent.com/The-Cate-Tech/pt/main/docs/screenshots/0.2.0-ask-before-pasting.png</image>
+    </screenshot>
+  </screenshots>
+  <branding>
+    <color type="primary" scheme_preference="light">#8ff0b5</color>
+    <color type="primary" scheme_preference="dark">#17613c</color>
+  </branding>
+  <releases>
+    <release version="0.2.0" date="2026-12-23">
+      <description>
+        <p>Pt's first features of its own, and fixes for bugs found by testing it under GNOME.</p>
+        <ul>
+          <li>Risky text is shown before it is pasted: several lines, hidden or control characters</li>
+          <li>Hide Secrets covers passwords, keys and tokens that Pt recognises, on screen and when copying</li>
+          <li>Optional GPU load, memory, temperature and power for NVIDIA and AMD</li>
+          <li>A status bar with the version and author, which can be turned off</li>
+          <li>Folders with names like "50% done" or "C# notes" open where they should</li>
+          <li>Tabs start on systems without a systemd user session</li>
+          <li>Fixes from newer Ptyxis versions for saved sessions, palettes, zoom and crashes</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.1.0" date="2026-12-14">
+      <description>
+        <p>First Pt build: Ptyxis 47.13 with the Pt name, icon and Phosphor palettes. It behaves the same as Ptyxis 47.13.</p>
+      </description>
+    </release>
+  </releases>
+  <content_rating type="oars-1.1"/>
+</component>
