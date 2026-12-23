@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright (C) 2026 Dennis Walter Godowsky. This metadata file is CC0-1.0. -->
+<component type="desktop-application">
+  <id>io.github.the_cate_tech.PhosphorDate</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Phosphor Date</name>
+  <summary>Keep dates and alarms on your PC</summary>
+  <developer id="io.github.the_cate_tech">
+    <name>Dennis Godowsky (Cate-Tech)</name>
+  </developer>
+  <description>
+    <p>
+      Phosphor Date is a calendar and alarm clock that keeps everything on your
+      computer. No account, no telemetry, no server.
+    </p>
+    <ul>
+      <li>Search by date as MM/DD/YYYY: the slashes go in for you and the results
+        narrow with every digit, glowing on the month grid as you type</li>
+      <li>Events with times, time zones, tags, notes and alarms, repeating as often as you
+        like or lasting several days</li>
+      <li>A clock-style alarm list that rings with urgent desktop notifications,
+        also with the window closed</li>
+      <li>World clocks, and optional weather from a provider you choose, off until
+        you turn it on and explained before you do</li>
+      <li>Optional Phosphor Link: your Android phone rings for the alarms you send
+        to it, over your own Tailscale network only</li>
+      <li>iCalendar (.ics) import and export, so your dates are never locked in</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.the_cate_tech.PhosphorDate.desktop</launchable>
+  <url type="homepage">https://github.com/The-Cate-Tech/phosphor-date</url>
+  <url type="bugtracker">https://github.com/The-Cate-Tech/phosphor-date/issues</url>
+  <url type="vcs-browser">https://github.com/The-Cate-Tech/phosphor-date</url>
+  <screenshots>
+    <screenshot type="default">
+      <caption>The month, the day and the weather</caption>
+      <image type="source" width="1170" height="750">https://raw.githubusercontent.com/The-Cate-Tech/phosphor-date/main/docs/screenshots/calendar.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Typing 12/1 narrows to December 1 and 10 to 19</caption>
+      <image type="source" width="1170" height="750">https://raw.githubusercontent.com/The-Cate-Tech/phosphor-date/main/docs/screenshots/search-narrow.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Alarms for weekdays, weekends or just once</caption>
+      <image type="source" width="1170" height="750">https://raw.githubusercontent.com/The-Cate-Tech/phosphor-date/main/docs/screenshots/alarms.png</image>
+    </screenshot>
+  </screenshots>
+  <branding>
+    <color type="primary" scheme_preference="light">#8ff0b5</color>
+    <color type="primary" scheme_preference="dark">#17613c</color>
+  </branding>
+  <content_rating type="oars-1.1"/>
+  <requires>
+    <display_length compare="ge">720</display_length>
+  </requires>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+  <provides>
+    <mediatype>text/calendar</mediatype>
+  </provides>
+  <releases>
+    <release version="0.2.0" date="2026-12-23">
+      <description>
+        <p>Creating and editing events works on RHEL and Rocky Linux 10. Alarms always show
+          a notification, Snooze is no longer cancelled by the open window, and an alarm
+          moved to later the same day rings.</p>
+        <ul>
+          <li>Repeats: every N weeks, months or years, a last day, and "only this day"</li>
+          <li>Events that last several days, Undo after deleting</li>
+          <li>Open .ics files from your file manager, with a look before importing</li>
+          <li>Phosphor can suggest events and alarms, if you allow it</li>
+        </ul>
+      </description>
+    </release>
+    <release version="0.1.0" date="2026-12-18">
+      <description>
+        <p>First release: calendar, narrowing date search, alarms, world clocks,
+          opt-in weather, Phosphor Link server, .ics import and export.</p>
+      </description>
+    </release>
+  </releases>
+</component>
