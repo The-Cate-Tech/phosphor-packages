@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE comps PUBLIC "-//Red Hat, Inc.//DTD Comps info//EN" "comps.dtd">
+<comps>
+  <group>
+    <id>phosphor</id>
+    <name>Phosphor apps</name>
+    <description>Every Phosphor app by Cate-Tech</description>
+    <default>false</default>
+    <uservisible>true</uservisible>
+    <packagelist>
+      <packagereq type="mandatory">lin2win</packagereq>
+      <packagereq type="mandatory">phosphor-convert</packagereq>
+      <packagereq type="mandatory">phosphor-fi</packagereq>
+      <packagereq type="mandatory">phosphor-network</packagereq>
+      <packagereq type="mandatory">pt-term</packagereq>
+    </packagelist>
+  </group>
+</comps>

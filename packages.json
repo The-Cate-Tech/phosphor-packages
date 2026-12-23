@@ -1,0 +1,38 @@
+[
+ {
+  "app": "Lin2Win",
+  "tag": "Lin2Win-v0.1.1",
+  "file": "lin2win-0.1.1-1.x86_64.rpm",
+  "sha256": "e18c29e84218d12d5f0449e09acb95687f8ab41e7c87ed11053ccd035559ef4c"
+ },
+ {
+  "app": "phosphor-convert",
+  "tag": "phosphor-convert-v0.1.0",
+  "file": "phosphor-convert-0.1.0-1.el10.x86_64.rpm",
+  "sha256": "0803498c81b9ce6308edc867a0fbe564ed97cbe94fb26ca66f5f9c8920b7d291"
+ },
+ {
+  "app": "phosphor-files",
+  "tag": "phosphor-files-v0.1.1",
+  "file": "phosphor-fi-0.1.1-1.el10.x86_64.rpm",
+  "sha256": "8c13c03c999fa13f1f8e188b0f08634fae22792b134c2886768515aba7f675bc"
+ },
+ {
+  "app": "phosphor-network",
+  "tag": "phosphor-network-v0.1.1",
+  "file": "phosphor-network-0.1.1-1.el10.x86_64.rpm",
+  "sha256": "3359db767567d1d9687cd42583dac1a9c80d6ddf0bd297e264e785906f7d02bd"
+ },
+ {
+  "app": "pt",
+  "tag": "pt-v0.2.0",
+  "file": "pt-term-0.2.0-1.el10.x86_64.rpm",
+  "sha256": "94c7a1cba59e63b3bf3c2dca9cd8ebdd5263711f36005c190d769e877f4f970a"
+ },
+ {
+  "app": "phosphor-repo",
+  "tag": "phosphor-repo-v1",
+  "file": "phosphor-repo-1-1.noarch.rpm",
+  "sha256": "c2cc3cffa56d6db8c78c828ee38fd6e249db7c4b0fd267a5ffda8ebef5dcb85a"
+ }
+]
