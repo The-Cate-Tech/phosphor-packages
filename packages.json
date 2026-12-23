@@ -34,5 +34,11 @@
   "tag": "phosphor-repo-v1",
   "file": "phosphor-repo-1-1.noarch.rpm",
   "sha256": "c2cc3cffa56d6db8c78c828ee38fd6e249db7c4b0fd267a5ffda8ebef5dcb85a"
+ },
+ {
+  "app": "phosphor-react",
+  "tag": "phosphor-react-v0.1.0",
+  "file": "phosphor-react-0.1.0-1.el10.x86_64.rpm",
+  "sha256": "a11af21005e32e386bf6007c7481c56777159e077afdfbe0b327a6a075b48c8e"
  }
 ]

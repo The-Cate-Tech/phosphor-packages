@@ -12,6 +12,7 @@
       <packagereq type="mandatory">phosphor-convert</packagereq>
       <packagereq type="mandatory">phosphor-fi</packagereq>
       <packagereq type="mandatory">phosphor-network</packagereq>
+      <packagereq type="mandatory">phosphor-react</packagereq>
       <packagereq type="mandatory">pt-term</packagereq>
     </packagelist>
   </group>
