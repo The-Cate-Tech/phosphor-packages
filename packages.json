@@ -46,5 +46,11 @@
   "tag": "pt-v0.2.1",
   "file": "phosphor-terminal-0.2.1-1.el10.x86_64.rpm",
   "sha256": "d385cb9b79ba699521fb9c8ec9461748fca2769dc43603ebdcd3f58515c78f5c"
+ },
+ {
+  "app": "phosphor-date",
+  "tag": "phosphor-date-v0.2.0",
+  "file": "phosphor-date-0.2.0-1.el10.noarch.rpm",
+  "sha256": "575badbe13cea65714d6e328437476735d2246c8da7cb5c593e64214dce72af3"
  }
 ]

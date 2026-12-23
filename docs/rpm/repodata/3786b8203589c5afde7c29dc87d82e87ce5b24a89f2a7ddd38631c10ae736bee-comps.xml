@@ -10,6 +10,7 @@
     <packagelist>
       <packagereq type="mandatory">lin2win</packagereq>
       <packagereq type="mandatory">phosphor-convert</packagereq>
+      <packagereq type="mandatory">phosphor-date</packagereq>
       <packagereq type="mandatory">phosphor-fi</packagereq>
       <packagereq type="mandatory">phosphor-network</packagereq>
       <packagereq type="mandatory">phosphor-react</packagereq>
