@@ -21,6 +21,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ORIGIN = "phosphor"
+FAMILY = "Phosphor"      # the first word of every app's name (P15)
 KEEP = re.compile(r"usr/share/(metainfo|appdata|applications)/[^/]+\.(xml|desktop)$|usr/share/icons/hicolor/(\d+x\d+|scalable)/apps/[^/]+$")
 CATEGORIES = {"AudioVideo", "Audio", "Video", "Development", "Education", "Game", "Graphics", "Network", "Office", "Science", "Settings", "System", "Utility"}
 # What a standard Rocky, Alma or RHEL 10 has switched on. EPEL and CRB are off until someone adds them.
@@ -114,10 +115,12 @@ def audit(l):
     name, summary = l.text("name") or "", l.text("summary") or ""
     if not name:
         bad.append("no name")
+    elif not name.startswith(FAMILY + " "):
+        bad.append(f'the name is "{name}"; every app is called "{FAMILY} Something", so one search finds them all')
+    elif len(name) > 25:
+        bad.append(f"the name is {len(name)} characters; the limit is 25")
     elif len(name) > 20:
-        bad.append(f"the name is {len(name)} characters; stores cut it after 20")
-    elif len(name) > 15:
-        soft.append(f"the name is {len(name)} characters; up to 15 is better")
+        soft.append(f"the name is {len(name)} characters; stores may cut it after 20")
     if not summary:
         bad.append("no summary")
     else:

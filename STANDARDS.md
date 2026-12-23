@@ -20,7 +20,7 @@ The RPM contains `/usr/share/metainfo/<app id>.metainfo.xml`, a desktop file and
 
 | | |
 |---|---|
-| Name | up to 20 characters; 15 or fewer is better |
+| Name | starts with **Phosphor**, the desktop file's `Name=` too: "Phosphor React", "Phosphor Lin2Win". Up to 20 characters; 25 is the hard limit |
 | Summary | up to 35 characters; starts with a capital; no full stop; no "A" or "The" first; doesn't repeat the name; says what you do with it, not what it's made of |
 | Description | present; lists up to 10 lines |
 | Pictures | at least one, one marked `default`, each with a caption without a full stop. The app's real window with believable content, on `main` in the app's repository so the address keeps working |

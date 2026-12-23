@@ -34,3 +34,7 @@
   "phosphor". The old name leaves the index, the store and `@phosphor`; `sudo dnf upgrade` swaps it by itself. Going back
   to a version under the old name means installing that RPM from the app's own release. New apps are called
   `phosphor-SOMETHING` from the start.
+- **P15. `audit` enforces the names.** An app whose shown name doesn't start with "Phosphor", or whose package doesn't
+  start with `phosphor-`, stays out. Lin2Win becomes Phosphor Lin2Win (`phosphor-lin2win`), Petra Setup becomes Phosphor
+  Petra Installer. Names may be 25 characters instead of the guideline's 20, because that last one is 24; above 20 the
+  audit only warns.

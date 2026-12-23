@@ -7,6 +7,7 @@
   phosphor-packages add APP [APP...]  put the newest published release of an app in the repository
   phosphor-packages add-all           the same for every Cate-Tech app that has a published RPM
   phosphor-packages audit FILE.rpm    does this package meet the app store and install standards?
+  phosphor-packages rebuild           write the index and the store listings again, with no new packages
   phosphor-packages check             look at the public repository the way a user's computer does
 
 What `add` does: takes the RPM from the app's published GitHub release (or, before there is one,
@@ -225,6 +226,8 @@ def listing(rpm):
 def inspect(rpm):
     """Prints what is wrong with a package. True if it may go in the repository."""
     l, bad, soft = listing(rpm)
+    if not l.package.startswith(f"{store.ORIGIN}-"):
+        bad = bad + [f"the package is called {l.package}; it has to start with {store.ORIGIN}-, so `dnf search {store.ORIGIN}` finds it"]
     gone = store.missing_on_el10(rpm)
     if gone:
         bad = bad + [f"a standard Rocky or RHEL 10 can't install it: nothing there provides {g}" for g in gone]
@@ -456,6 +459,17 @@ def cmd_add(apps):
         say("Nothing new.")
 
 
+def cmd_rebuild():
+    fpr = fingerprint()
+    run("git", "-C", HERE, "pull", "-q", "--ff-only", "origin", "main")
+    packages = load()
+    if not packages:
+        raise Stop("there are no packages in the repository yet")
+    build_index(packages, fpr)
+    push("Rebuild the index and the store listings")
+    say(f"Pushed. GitHub takes a minute or two to show it: {SITE}")
+
+
 def cmd_add_all():
     names = json.loads(out("gh", "repo", "list", ORG, "--no-archived", "--source", "--visibility", "public", "--limit", "200", "--json", "name"))
     cmd_add(sorted(n["name"] for n in names if n["name"] != NAME))
@@ -535,7 +549,7 @@ def cmd_check():
 
 def main(args):
     os.environ.setdefault("GPG_TTY", os.ttyname(0) if os.isatty(0) else "")
-    commands = {"setup": cmd_setup, "add-all": cmd_add_all, "check": cmd_check}
+    commands = {"setup": cmd_setup, "add-all": cmd_add_all, "rebuild": cmd_rebuild, "check": cmd_check}
     if len(args) == 1 and args[0] in commands:
         commands[args[0]]()
     elif len(args) >= 2 and args[0] == "add":

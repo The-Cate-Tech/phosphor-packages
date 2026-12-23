@@ -32,6 +32,7 @@ The first time, `dnf` shows the signing key and asks whether to trust it. Answer
 ./phosphor-packages setup            once
 ./phosphor-packages audit FILE.rpm   is this package ready for the store?
 ./phosphor-packages add phosphor-files
+./phosphor-packages rebuild          after changing listings/
 ./phosphor-packages check
 ```
 
