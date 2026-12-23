@@ -345,12 +345,26 @@ def evr_sorted(entries):
     return sorted(entries, key=functools.cmp_to_key(lambda a, b: rpm.labelCompare(keys[a["file"]], keys[b["file"]])))
 
 
+def package_name(entry):
+    return re.split(r"-\d", entry["file"])[0]
+
+
+def renamed(packages):
+    """(app, old name) of every package that a newer package of the same app says it replaces."""
+    old = set()
+    for e in packages:
+        replaces = run("rpm", "-qp", "--nosignature", "--qf", "[%{OBSOLETENAME}\n]", fetch(e), quiet=True).stdout.split()
+        old |= {(e["app"], n) for n in replaces if n != package_name(e)}
+    return old
+
+
 def build_index(packages, fpr):
     import createrepo_c as cr
 
     chosen, listings = [], []
-    for group in sorted({(p["app"], re.split(r"-\d", p["file"])[0]) for p in packages}):
-        mine = [p for p in packages if (p["app"], re.split(r"-\d", p["file"])[0]) == group]
+    # A renamed app would otherwise be in the store and in @phosphor twice.
+    for group in sorted({(p["app"], package_name(p)) for p in packages} - renamed(packages)):
+        mine = [p for p in packages if (p["app"], package_name(p)) == group]
         chosen += evr_sorted(mine)[-KEEP:]
         if group[0] == SETUP:           # not an app; its newest version is also the download on the web page
             shutil.copy(fetch(chosen[-1]), WEB / f"{SETUP}.rpm")

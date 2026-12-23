@@ -29,3 +29,8 @@
 - **P12. `@phosphor` installs every app in the repository.** Meant for a new computer.
 - **P13. Store listings are CC0-1.0, the rest of this repository GPL-3.0-or-later.** The icons and names on the page are
   the apps' own; each app's TRADEMARKS file covers them.
+- **P14. A package that says it replaces an older name takes its place.** Pt's package became `phosphor-terminal` on
+  2026-12-23, because "pt-term" is lost among hundreds of results and Dennis wants every app found by searching for
+  "phosphor". The old name leaves the index, the store and `@phosphor`; `sudo dnf upgrade` swaps it by itself. Going back
+  to a version under the old name means installing that RPM from the app's own release. New apps are called
+  `phosphor-SOMETHING` from the start.

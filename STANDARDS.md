@@ -9,6 +9,8 @@ designed around, so the same listing will do for Flathub later.
 - Everything it requires is in BaseOS or AppStream, which is what a standard Rocky has switched on. Something from CRB
   or EPEL can only be `Recommends`, and the app must say how to get it. (Phosphor Read 0.1.0 required `qpdf`, which is
   in CRB, and could not be installed at all on a standard Rocky.)
+- The package is called `phosphor-SOMETHING`, so that a search for "phosphor" shows every app together. A package that gets
+  a new name has `Provides:` and `Obsoletes:` for the old one.
 - The published release has a `SHA256SUMS`, and one RPM per package. A second copy without a version in its name is
   ignored.
 
