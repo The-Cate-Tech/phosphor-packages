@@ -1,0 +1,104 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Dennis Godowsky
+#
+# Leave only the RPMs: take away the AppImage and tarball copies of the Phosphor apps, whose
+# menu entries hide the RPMs' and which never update.
+#
+#   rpm-only          only shows what it would take away
+#   rpm-only --go     moves it into a dated folder in your home. Nothing is deleted.
+#
+# Program files only. Calendars, settings, models, projects, documents and photos stay where
+# they are, and so does everything that belongs to an installed package. It doesn't use the
+# apps' own uninstallers: Phosphor Date 0.2.0's removes the calendar along with the program.
+set -euo pipefail
+shopt -s nullglob nocaseglob
+
+go=0
+case "${1:-}" in
+    "") ;;
+    --go) go=1 ;;
+    *) sed -n '5,14p' "$0"; exit 2 ;;
+esac
+[ "$(id -u)" -ne 0 ] || { echo "Run this as yourself, without sudo. It asks when it needs to."; exit 1; }
+
+data="${XDG_DATA_HOME:-$HOME/.local/share}"
+conf="${XDG_CONFIG_HOME:-$HOME/.config}"
+aside="$HOME/phosphor-old-copies-$(date +%Y-%m-%d_%H-%M-%S)"
+id=io.github.the_cate_tech
+found=()
+
+owned() { rpm -qf "$1" >/dev/null 2>&1; }
+take() {    # each path once, and never one that belongs to a package
+    local f g
+    for f in "$@"; do
+        [ -e "$f" ] || [ -L "$f" ] || continue
+        case "$f" in "$HOME"/*) ;; *) ! owned "$f" || continue ;; esac
+        for g in "${found[@]}"; do [ "$g" != "$f" ] || continue 2; done
+        found+=("$f")
+    done
+}
+
+for share in "$data" /usr/local/share; do
+    take "$share"/applications/{"$id".*,phosphor*,petra-setup*,lin2win*,pt-term*}.desktop
+    take "$share"/metainfo/{"$id".*,phosphor*,petra-setup*,lin2win*}.xml
+    take "$share"/icons/hicolor/*/apps/{"$id".*,phosphor*,petra-setup*,lin2win*,pt-term*}.{png,svg}
+    take "$share"/licenses/{phosphor-*,lin2win}
+    # Date's program sits in the same folder as its calendar: take only the program
+    take "$share"/phosphor-date/{phosphor_date,fonts,sounds,icons}
+done
+# menu and start-at-login entries under any other name (Gear Lever's) that start an old copy
+for f in "$data"/applications/*.desktop "$conf"/autostart/*.desktop; do
+    if grep -qiE "^Exec=.*(phosphor|petra-setup|lin2win)[^/]*\.appimage" "$f" \
+        || grep -qE "^Exec=\"?$HOME/\.local/(bin|opt|share)/(phosphor|petra-setup|lin2win)" "$f"; then
+        take "$f"
+    fi
+done
+for bin in "$HOME/.local/bin" /usr/local/bin; do
+    for f in "$bin"/{phosphor,phosphor-*,petra-setup,lin2win,pt-term}; do
+        case "${f##*/}" in phosphor-release*|phosphor-packages*) ;; *) take "$f" ;; esac
+    done
+done
+# the private Python environments and the program folders of the tarball installs
+take "$data"/{phosphor,phosphor-*}/venv "$data"/phosphor-doc-doc/engine
+take "$data"/petra-setup "$HOME"/.local/opt/lin2win
+# Network's helper, unless the RPM's
+take /usr/libexec/phosphor-network-helper "/usr/share/polkit-1/actions/$id.PhosphorNetwork.policy"
+for d in "$HOME" "$HOME"/{Applications,AppImages,Downloads,Desktop,.local/bin,.local/opt,Documents}; do
+    take "$d"/{phosphor,petra-setup,lin2win,pt-,pt_}*.appimage
+done
+take "$HOME"/Downloads/{phosphor,petra-setup,lin2win}*.{tar,tar.gz,tar.xz,tar.zst,tgz}
+
+if [ "${#found[@]}" -eq 0 ]; then
+    echo "No old AppImage or tarball copies found."
+else
+    [ "$go" = 1 ] && echo "Moving to $aside:" || echo "Old copies found:"
+    for f in "${found[@]}"; do
+        printf '  %6s  %s\n' "$(du -sh "$f" 2>/dev/null | cut -f1)" "${f/#"$HOME"/\~}"
+        [ "$go" = 1 ] || continue
+        case "$f" in
+            "$HOME"/*) to="$aside/home/${f#"$HOME"/}"; mkdir -p "${to%/*}"; mv -n -- "$f" "$to" ;;
+            *) to="$aside/system$f"; mkdir -p "${to%/*}"; sudo mv -n -- "$f" "$to" ;;
+        esac
+    done
+fi
+if [ "$go" = 1 ] && [ "${#found[@]}" -gt 0 ]; then
+    update-desktop-database "$data/applications" 2>/dev/null || true
+    [ ! -d "$data/icons/hicolor" ] || gtk-update-icon-cache -qtf "$data/icons/hicolor" 2>/dev/null || true
+fi
+
+echo
+echo "Phosphor apps installed as RPMs:"
+rpm -qa --qf '  %{NAME} %{VERSION}\n' 'phosphor-*' lin2win pt-term 2>/dev/null | grep -v '^  phosphor-repo ' | sort \
+    || echo "  none yet"
+if command -v flatpak >/dev/null; then
+    packs=$(flatpak list --app --columns=application 2>/dev/null | grep "^$id\." || true)
+    [ -z "$packs" ] || printf '\nAlso installed as Flatpaks, not touched:\n%s\n' "$packs"
+fi
+echo
+if [ "$go" = 1 ] && [ "${#found[@]}" -gt 0 ]; then
+    echo "Done. Close any Phosphor app that is still open. Keep the folder until the RPMs have"
+    echo "proved themselves; then delete it in Files."
+elif [ "${#found[@]}" -gt 0 ]; then
+    echo "Nothing was changed. To move all of it out of the way, run this again with --go"
+fi

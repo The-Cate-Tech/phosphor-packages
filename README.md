@@ -39,6 +39,11 @@ The first time, `dnf` shows the signing key and asks whether to trust it. Answer
 `phosphor-release APP --publish` runs `add` by itself. What a package needs: [STANDARDS.md](STANDARDS.md).
 Why it works this way: [DECISIONS.md](DECISIONS.md).
 
+## Only the RPMs
+
+An AppImage or tarball copy hides the RPM's menu entry and never updates. `rpm-only` lists such copies;
+`rpm-only --go` moves them into a dated folder in your home. It deletes nothing and leaves your data alone.
+
 ## Licence
 
 This repository's own files are GPL-3.0-or-later, except the store listings in `listings/`, which are CC0-1.0 as each
