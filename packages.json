@@ -64,5 +64,11 @@
   "tag": "phosphor-mic-v0.1.1",
   "file": "phosphor-mic-0.1.1-1.el10.x86_64.rpm",
   "sha256": "9f65d27c913949a8c37d5f8ceefe8d11fd12e000c809e423efd8ee912f90e1e9"
+ },
+ {
+  "app": "phosphor-calculator",
+  "tag": "phosphor-calculator-v0.2.0",
+  "file": "phosphor-calculator-0.2.0-1.el10.x86_64.rpm",
+  "sha256": "0a397a38d754ec2bd3fd14f82c6047ab0358bafc5a933b751de3198e30aaab93"
  }
 ]

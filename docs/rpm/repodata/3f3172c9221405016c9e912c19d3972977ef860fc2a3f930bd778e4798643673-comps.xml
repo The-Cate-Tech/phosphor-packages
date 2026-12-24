@@ -9,6 +9,7 @@
     <uservisible>true</uservisible>
     <packagelist>
       <packagereq type="mandatory">lin2win</packagereq>
+      <packagereq type="mandatory">phosphor-calculator</packagereq>
       <packagereq type="mandatory">phosphor-convert</packagereq>
       <packagereq type="mandatory">phosphor-date</packagereq>
       <packagereq type="mandatory">phosphor-doc-doc</packagereq>
