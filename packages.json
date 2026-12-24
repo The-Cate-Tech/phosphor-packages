@@ -82,5 +82,11 @@
   "tag": "phosphor-v0.19.0",
   "file": "phosphor-local-ai-0.19.0-1.el10.x86_64.rpm",
   "sha256": "7073e087359cfb06ee99ca333ba4c2319c7101d30f7cedf3d906f3d41976bcb6"
+ },
+ {
+  "app": "petra-setup",
+  "tag": "petra-setup-v0.4.0",
+  "file": "phosphor-petra-installer-0.4.0-1.el10.x86_64.rpm",
+  "sha256": "5f206980d437074897801b3e192b99f3de55e5e559bc9f69e0c596a15107f793"
  }
 ]

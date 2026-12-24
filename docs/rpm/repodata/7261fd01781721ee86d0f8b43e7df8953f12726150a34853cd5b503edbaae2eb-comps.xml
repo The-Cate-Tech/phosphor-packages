@@ -17,6 +17,7 @@
       <packagereq type="mandatory">phosphor-local-ai</packagereq>
       <packagereq type="mandatory">phosphor-mic</packagereq>
       <packagereq type="mandatory">phosphor-network</packagereq>
+      <packagereq type="mandatory">phosphor-petra-installer</packagereq>
       <packagereq type="mandatory">phosphor-react</packagereq>
       <packagereq type="mandatory">phosphor-read</packagereq>
       <packagereq type="mandatory">phosphor-terminal</packagereq>
