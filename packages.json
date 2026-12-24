@@ -70,5 +70,11 @@
   "tag": "phosphor-calculator-v0.2.0",
   "file": "phosphor-calculator-0.2.0-1.el10.x86_64.rpm",
   "sha256": "0a397a38d754ec2bd3fd14f82c6047ab0358bafc5a933b751de3198e30aaab93"
+ },
+ {
+  "app": "phosphor-read",
+  "tag": "phosphor-read-v0.1.1",
+  "file": "phosphor-read-0.1.1-1.el10.x86_64.rpm",
+  "sha256": "4277f9e18e2ea725eae7d9cb418996f013a74a460a359a6188cb7c5ab81ec8d4"
  }
 ]
