@@ -76,5 +76,11 @@
   "tag": "phosphor-read-v0.1.1",
   "file": "phosphor-read-0.1.1-1.el10.x86_64.rpm",
   "sha256": "4277f9e18e2ea725eae7d9cb418996f013a74a460a359a6188cb7c5ab81ec8d4"
+ },
+ {
+  "app": "phosphor",
+  "tag": "phosphor-v0.19.0",
+  "file": "phosphor-local-ai-0.19.0-1.el10.x86_64.rpm",
+  "sha256": "7073e087359cfb06ee99ca333ba4c2319c7101d30f7cedf3d906f3d41976bcb6"
  }
 ]
