@@ -13,6 +13,7 @@
       <packagereq type="mandatory">phosphor-date</packagereq>
       <packagereq type="mandatory">phosphor-doc-doc</packagereq>
       <packagereq type="mandatory">phosphor-fi</packagereq>
+      <packagereq type="mandatory">phosphor-mic</packagereq>
       <packagereq type="mandatory">phosphor-network</packagereq>
       <packagereq type="mandatory">phosphor-react</packagereq>
       <packagereq type="mandatory">phosphor-terminal</packagereq>

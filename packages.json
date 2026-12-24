@@ -58,5 +58,11 @@
   "tag": "phosphor-doc-doc-v0.1.1",
   "file": "phosphor-doc-doc-0.1.1-1.el10.x86_64.rpm",
   "sha256": "b45763c88b1469c95122e45f46786bb8080a5448d1dae44c09fe50e313196f2a"
+ },
+ {
+  "app": "phosphor-mic",
+  "tag": "phosphor-mic-v0.1.1",
+  "file": "phosphor-mic-0.1.1-1.el10.x86_64.rpm",
+  "sha256": "9f65d27c913949a8c37d5f8ceefe8d11fd12e000c809e423efd8ee912f90e1e9"
  }
 ]
