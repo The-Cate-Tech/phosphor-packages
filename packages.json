@@ -88,5 +88,11 @@
   "tag": "petra-setup-v0.4.0",
   "file": "phosphor-petra-installer-0.4.0-1.el10.x86_64.rpm",
   "sha256": "5f206980d437074897801b3e192b99f3de55e5e559bc9f69e0c596a15107f793"
+ },
+ {
+  "app": "phosphor-read",
+  "tag": "phosphor-read-v0.1.2",
+  "file": "phosphor-read-0.1.2-1.el10.x86_64.rpm",
+  "sha256": "e5f14f8fb82f4fa1cb45d2499d56eb6746523aaffad853f7b1bc0068b7929c5a"
  }
 ]
