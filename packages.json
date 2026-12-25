@@ -100,5 +100,11 @@
   "tag": "petra-setup-v0.4.1",
   "file": "phosphor-petra-installer-0.4.1-1.el10.x86_64.rpm",
   "sha256": "66e98d25128496487172eea224527bd4b7427d621ca1e8717b5043b3d22e1bca"
+ },
+ {
+  "app": "phosphor-photo",
+  "tag": "phosphor-photo-v0.2.0",
+  "file": "phosphor-photo-0.2.0-1.el10.x86_64.rpm",
+  "sha256": "d083a37e5236d2912414bdbd3d9a29da7450890e5a02de6771e7c2f812b374b1"
  }
 ]
