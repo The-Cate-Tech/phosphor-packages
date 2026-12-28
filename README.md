@@ -22,7 +22,9 @@ The first time, `dnf` shows the signing key and asks whether to trust it. Answer
 **The list of apps, with pictures of their icons:** https://the-cate-tech.github.io/phosphor-packages
 
 - **Updates** come with your other updates, in Software or with `sudo dnf upgrade`. The apps never check for updates
-  themselves. Your system does, and that asks GitHub for the list of packages like any other repository.
+  themselves. Your system does, and that asks GitHub for the list of packages like any other repository. So that you
+  don't wait a day for it, `phosphor-refresh` looks once an hour whether that list has changed (about 3 KB, nothing about
+  you, not on metered connections). Off: `systemctl --user mask --now phosphor-refresh.timer`.
 - **Go back one version:** `sudo dnf downgrade` and the package name.
 - **Stop using it:** `sudo dnf remove phosphor-repo`. The apps stay installed.
 
@@ -35,6 +37,7 @@ The first time, `dnf` shows the signing key and asks whether to trust it. Answer
 ./phosphor-packages rebuild          after changing listings/
 ./phosphor-packages check
 ./phosphor-packages refresh
+./phosphor-packages watch            a notification with a Publish button when an app has a new release
 ```
 
 `phosphor-release APP --publish` runs `add` by itself. What a package needs: [STANDARDS.md](STANDARDS.md).

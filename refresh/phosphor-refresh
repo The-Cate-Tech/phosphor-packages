@@ -1,0 +1,54 @@
+#!/usr/bin/bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Copyright (C) 2026 Dennis Godowsky
+#
+# Shows new Phosphor versions in the software store within the hour instead of the next day.
+#
+# GNOME Software reads the repositories once a day. This asks the Phosphor repository for its
+# table of contents (about 3 KB, the same file dnf reads). Only when that has changed does it have
+# PackageKit read the repositories again, and put the apps' icons where GNOME Software looks, so a
+# new app never appears with a blank one. It sends nothing about you or this computer, installs
+# nothing, and runs as you, not as root. Turn it off:
+#   systemctl --user mask --now phosphor-refresh.timer
+#
+#   phosphor-refresh           look now
+#   phosphor-refresh --force   refresh even when nothing has changed
+set -uo pipefail
+
+repo=/etc/yum.repos.d/phosphor.repo
+state="${XDG_STATE_HOME:-$HOME/.local/state}/phosphor-refresh"
+icons="${XDG_CACHE_HOME:-$HOME/.cache}/gnome-software/icons"
+get() { curl -fsSL --proto-redir =https --connect-timeout 15 --max-time 60 --max-filesize 4000000 "$@"; }
+
+# Nothing to do without the repository, a store, or a connection that isn't paid for by the megabyte.
+[ -r "$repo" ] && command -v pkcon >/dev/null && command -v curl >/dev/null || exit 0
+grep -qiE '^enabled *= *(0|no|false|off)' "$repo" && exit 0
+base="$(sed -n 's/^baseurl *= *//p' "$repo" | head -1)"
+[ -n "$base" ] || exit 0
+metered="$(busctl get-property org.freedesktop.NetworkManager /org/freedesktop/NetworkManager \
+    org.freedesktop.NetworkManager Metered 2>/dev/null)"
+case "$metered" in "u 1"|"u 3") [ "${1:-}" = --force ] || exit 0 ;; esac
+
+contents="$(get "$base/repodata/repomd.xml")" || exit 0       # offline: the next run looks again
+now="$(printf '%s' "$contents" | sha256sum | cut -d' ' -f1)"
+[ "${1:-}" != --force ] && [ "$now" = "$(cat "$state" 2>/dev/null)" ] && exit 0
+
+# The icons first. GNOME Software calls its copy SHA1(address)-NAME.
+if command -v gnome-software >/dev/null; then
+    list="$(grep -oE 'href="repodata/[^"/]*-appstream\.xml\.gz"' <<<"$contents" | cut -d'"' -f2)"
+    mkdir -p "$icons"
+    [ -n "$list" ] && get "$base/$list" | gzip -dc 2>/dev/null \
+        | grep -oE '<icon type="remote"[^>]*>https://[^<]+' | cut -d'>' -f2 | sort -u \
+        | while read -r url; do
+            to="$icons/$(printf '%s' "$url" | sha1sum | cut -d' ' -f1)-${url##*/}"
+            get -o "$to.part" "$url" && mv -f "$to.part" "$to" || rm -f "$to.part"
+        done
+fi
+
+# Only remember this version when the refresh worked, so a failed one is tried again.
+if timeout 600 pkcon --plain --noninteractive refresh force >/dev/null 2>&1; then
+    mkdir -p "${state%/*}" && printf '%s\n' "$now" >"$state"
+    echo "The software store has the newest Phosphor versions."
+else
+    echo "PackageKit couldn't refresh just now. The next run tries again."
+fi

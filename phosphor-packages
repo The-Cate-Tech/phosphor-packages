@@ -6,6 +6,8 @@
   phosphor-packages setup             once: tools, signing key, GitHub repository, web page
   phosphor-packages add APP [APP...]  put the newest published release of an app in the repository
   phosphor-packages add-all           the same for every Cate-Tech app that has a published RPM
+  phosphor-packages watch             look every hour for new app releases and offer to publish them
+  phosphor-packages watch off         stop looking
   phosphor-packages audit FILE.rpm    does this package meet the app store and install standards?
   phosphor-packages rebuild           write the index and the store listings again, with no new packages
   phosphor-packages check             look at the public repository the way a user's computer does
@@ -49,7 +51,7 @@ KEY_MAIL = "328848235+The-Cate-Tech@users.noreply.github.com"
 WEB, LIST = HERE / "docs", HERE / "packages.json"
 LISTINGS = HERE / "listings"   # better store listings for packages that were published with a thin one
 SETUP = "phosphor-repo"     # the small package people install once: this repository's address and key
-SETUP_VERSION = "1"         # raise it when SPEC or REPO below change
+SETUP_VERSION = "2"         # raise it when SPEC or REPO below, or refresh/, change
 KEEP = 2                # versions of each app in the index, so `dnf downgrade` works
 
 
@@ -74,20 +76,31 @@ Summary:        Adds the Phosphor apps to dnf and to your software store
 License:        GPL-3.0-or-later
 URL:            https://github.com/{ORG}/{NAME}
 BuildArch:      noarch
+Requires:       bash
+Requires:       coreutils
 
 %description
 The address and signing key of the Phosphor repository. With it installed, dnf, GNOME Software and
-KDE Discover show, install and update the Phosphor apps. Remove it to stop.
+KDE Discover show, install and update the Phosphor apps. Once an hour it looks whether there is
+something new, so the store shows it the same day. Remove it to stop.
 
 %install
 install -Dm644 %{{srcdir}}/phosphor.repo %{{buildroot}}%{{_sysconfdir}}/yum.repos.d/phosphor.repo
 install -Dm644 %{{srcdir}}/key %{{buildroot}}%{{_sysconfdir}}/pki/rpm-gpg/RPM-GPG-KEY-phosphor
+install -Dm755 %{{srcdir}}/phosphor-refresh %{{buildroot}}%{{_bindir}}/phosphor-refresh
+install -Dm644 -t %{{buildroot}}/usr/lib/systemd/user %{{srcdir}}/phosphor-refresh.service %{{srcdir}}/phosphor-refresh.timer
+# On for everyone who logs in, also after an update from version 1, with no scriptlet to go wrong
+mkdir -p %{{buildroot}}/usr/lib/systemd/user/timers.target.wants
+ln -s ../phosphor-refresh.timer %{{buildroot}}/usr/lib/systemd/user/timers.target.wants/phosphor-refresh.timer
 install -Dm644 %{{srcdir}}/LICENSE %{{buildroot}}%{{_licensedir}}/%{{name}}/LICENSE
 
 %files
 %license %{{_licensedir}}/%{{name}}/LICENSE
 %config(noreplace) %{{_sysconfdir}}/yum.repos.d/phosphor.repo
 %{{_sysconfdir}}/pki/rpm-gpg/RPM-GPG-KEY-phosphor
+%{{_bindir}}/phosphor-refresh
+/usr/lib/systemd/user/phosphor-refresh.*
+/usr/lib/systemd/user/timers.target.wants/phosphor-refresh.timer
 """
 
 
@@ -323,6 +336,8 @@ def setup_package(fpr, packages):
             (d / "s.spec").write_text(SPEC)
             shutil.copy(WEB / "RPM-GPG-KEY-phosphor", d / "key")
             shutil.copy(HERE / "LICENSE", d / "LICENSE")
+            for f in (HERE / "refresh").iterdir():
+                shutil.copy(f, d / f.name)
             run("rpmbuild", "-bb", "--define", f"_topdir {d}/rb", "--define", f"srcdir {d}", d / "s.spec", quiet=True)
             made = d / "rb" / "RPMS" / "noarch" / name
             sign(made, fpr)
@@ -464,6 +479,10 @@ def refresh(limit=720):
             say("It's live. (No PackageKit here, so there is no software store to refresh.)")
             return
         say("It's live. Refreshing the software store on this computer")
+        if shutil.which("phosphor-refresh"):        # from phosphor-repo 2: also fetches the icons, and Software can stay open
+            run("phosphor-refresh", "--force")
+            say("Done. Open Software and search for: phosphor")
+            return
         if run("pkcon", "refresh", "force", quiet=True, check=False).returncode:
             print("    That didn't work. Try it by hand:  pkcon refresh force")
             return
@@ -514,6 +533,71 @@ def cmd_rebuild():
 def cmd_add_all():
     names = json.loads(out("gh", "repo", "list", ORG, "--no-archived", "--source", "--visibility", "public", "--limit", "200", "--json", "name"))
     cmd_add(sorted(n["name"] for n in names if n["name"] != NAME))
+
+
+def waiting():
+    """RPMs the apps have published that this repository doesn't offer yet: [(app, file)]."""
+    have, found = {p["file"] for p in load()}, []
+    names = json.loads(out("gh", "repo", "list", ORG, "--no-archived", "--source", "--visibility", "public", "--limit", "200", "--json", "name"))
+    for app in sorted(n["name"] for n in names if n["name"] != NAME):
+        release = newest_release(app)
+        if not release or release["isDraft"] or not wanted_rpm(release)[0]:
+            release = branch_release(app)
+        if release and wanted_rpm(release)[1]:
+            found += [(app, f) for f in wanted_rpm(release)[0] if f not in have]
+    return found
+
+
+TERMINALS = (("pt-term", "--new-window", "--"), ("ptyxis", "--new-window", "--"), ("gnome-terminal", "--"))
+UNITS = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "systemd" / "user"
+
+
+def cmd_look():
+    """What the timer runs. Signing needs the key's passphrase, so it asks; it never publishes by itself."""
+    run("git", "-C", HERE, "pull", "-q", "--ff-only", "origin", "main", quiet=True, check=False)
+    found, told = waiting(), CACHE / "told"
+    if not found:
+        told.unlink(missing_ok=True)
+        print("Every published app is in the repository.")
+        return
+    for app, f in found:
+        print(f"    waiting: {f} ({app})")
+    today = time.strftime("%F ") + " ".join(f for _, f in found)
+    if told.exists() and told.read_text() == today:       # the same news once a day is enough
+        return
+    CACHE.mkdir(parents=True, exist_ok=True)
+    told.write_text(today)
+    r = run("timeout", "3000", "notify-send", "--app-name=Phosphor packages", "--icon=software-update-available", "--action=publish=Publish now",
+            "New Phosphor release to publish", "\n".join(f.rsplit(".", 2)[0] for _, f in found) + "\nIt asks for the signing key's passphrase.", quiet=True, check=False)
+    if r.stdout.strip() != "publish":
+        return
+    # In a window, so what happens is visible and the passphrase question has somewhere to go.
+    job = ("bash", "-c", '"$@"; echo; read -rp "Press Enter to close. "', "publish", sys.executable, HERE / NAME, "add", *dict.fromkeys(a for a, _ in found))
+    for terminal in TERMINALS:
+        if shutil.which(terminal[0]):
+            run("systemd-run", "--user", "--collect", "--quiet", *terminal, *job)
+            return
+    print("    No terminal found. Run:  phosphor-packages add " + " ".join(dict.fromkeys(a for a, _ in found)))
+
+
+def cmd_watch(state="on"):
+    unit = "phosphor-packages-watch"
+    if state == "off":
+        run("systemctl", "--user", "disable", "--now", f"{unit}.timer", quiet=True, check=False)
+        for kind in ("service", "timer"):
+            (UNITS / f"{unit}.{kind}").unlink(missing_ok=True)
+        run("systemctl", "--user", "daemon-reload")
+        say("Stopped looking.")
+        return
+    UNITS.mkdir(parents=True, exist_ok=True)
+    (UNITS / f"{unit}.service").write_text(
+        f"[Unit]\nDescription=Look for Phosphor releases to publish\n\n[Service]\nType=oneshot\nTimeoutStartSec=1h\n"
+        f'Environment="PATH={os.environ["PATH"]}"\nExecStart="{sys.executable}" "{HERE / NAME}" look\n')
+    (UNITS / f"{unit}.timer").write_text(
+        "[Unit]\nDescription=Look for Phosphor releases to publish every hour\n\n[Timer]\nOnStartupSec=5min\nOnUnitInactiveSec=1h\n\n[Install]\nWantedBy=timers.target\n")
+    run("systemctl", "--user", "daemon-reload")
+    run("systemctl", "--user", "enable", "--now", f"{unit}.timer", quiet=True)
+    say("Looking every hour. When an app has a new release, a notification offers to publish it.")
 
 
 def cmd_setup():
@@ -595,11 +679,14 @@ def cmd_refresh():
 
 def main(args):
     os.environ.setdefault("GPG_TTY", os.ttyname(0) if os.isatty(0) else "")
-    commands = {"setup": cmd_setup, "add-all": cmd_add_all, "rebuild": cmd_rebuild, "check": cmd_check, "refresh": cmd_refresh}
+    commands = {"setup": cmd_setup, "add-all": cmd_add_all, "rebuild": cmd_rebuild, "check": cmd_check, "refresh": cmd_refresh,
+                "watch": cmd_watch, "look": cmd_look}
     if len(args) == 1 and args[0] in commands:
         commands[args[0]]()
     elif len(args) >= 2 and args[0] == "add":
         cmd_add(args[1:])
+    elif args == ["watch", "off"]:
+        cmd_watch("off")
     elif len(args) >= 2 and args[0] == "audit":
         cmd_audit(args[1:])
     else:

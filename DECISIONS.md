@@ -43,3 +43,20 @@
   now wait until GitHub serves the new index, then run `pkcon refresh force` and `gnome-software --quit`. It can't fail a
   release. Other computers keep Software's daily check: `phosphor-repo` installs no background job, because PackageKit
   can only refresh every repository at once, and hourly downloads on other people's computers aren't ours to decide.
+- **P17. `phosphor-repo` 2 looks for news every hour** (Dennis, 2026-12-27; replaces the end of P16). New versions have to
+  appear in GNOME Software by themselves, on every computer that added the repository. A timer of the logged-in user runs
+  `phosphor-refresh`: it fetches `repomd.xml` (about 3 KB) and only when that has changed runs `pkcon refresh force`. That
+  answers P16's objection: other repositories are read again only when Phosphor published something, not hourly. It asks
+  the same server for the same file as dnf's own hourly timer, sends nothing about the person, needs no root, skips metered connections, and
+  `systemctl --user mask --now phosphor-refresh.timer` turns it off. Tested on Rocky 10.3 with this repository's real
+  indexes: an open Software window showed the update without being restarted.
+- **P18. The refresh also puts the icons in place.** GNOME Software on Rocky 10 fetches a web icon only after drawing the
+  page and doesn't draw it again, so a new app showed a blue diamond the first time. `phosphor-refresh` saves the icons
+  under the names Software looks for (SHA-1 of the address, then the file name). If Software ever changes that, the blue
+  diamond is back for one view and nothing else breaks.
+- **P19. Publishing is offered, never automatic.** Local AI 0.19.1 waited three days on GitHub because nobody ran `add`.
+  `phosphor-packages watch` looks every hour on Dennis's computer and shows a notification with a Publish button. It
+  can't go further alone: signing needs the key's passphrase (P4), and that question should follow a click, not appear
+  out of nowhere.
+- **P20. Every app that isn't for Android goes in here,** each new build of it, with its own icon showing in GNOME Software,
+  unless Dennis says otherwise for that app (2026-12-27).
