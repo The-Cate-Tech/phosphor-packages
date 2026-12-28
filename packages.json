@@ -106,5 +106,11 @@
   "tag": "phosphor-photo-v0.2.0",
   "file": "phosphor-photo-0.2.0-1.el10.x86_64.rpm",
   "sha256": "d083a37e5236d2912414bdbd3d9a29da7450890e5a02de6771e7c2f812b374b1"
+ },
+ {
+  "app": "phosphor-film",
+  "tag": "phosphor-film-v0.2.1",
+  "file": "phosphor-film-0.2.1-1.el10.x86_64.rpm",
+  "sha256": "525bc0ba44199e582b27e80d915a4042765178067b923bc4bb824cda97ec9ff3"
  }
 ]
