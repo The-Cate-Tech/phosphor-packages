@@ -34,6 +34,7 @@ The first time, `dnf` shows the signing key and asks whether to trust it. Answer
 ./phosphor-packages add phosphor-files
 ./phosphor-packages rebuild          after changing listings/
 ./phosphor-packages check
+./phosphor-packages refresh
 ```
 
 `phosphor-release APP --publish` runs `add` by itself. What a package needs: [STANDARDS.md](STANDARDS.md).

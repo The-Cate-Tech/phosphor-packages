@@ -38,3 +38,8 @@
   start with `phosphor-`, stays out. Lin2Win becomes Phosphor Lin2Win (`phosphor-lin2win`), Petra Setup becomes Phosphor
   Petra Installer. Names may be 25 characters instead of the guideline's 20, because that last one is 24; above 20 the
   audit only warns.
+- **P16. Publishing ends by refreshing the store on this computer.** GNOME Software looks at repositories once a day (and
+  not on a metered connection or in power saver), so a new app seemed missing right after a release. `add` and `rebuild`
+  now wait until GitHub serves the new index, then run `pkcon refresh force` and `gnome-software --quit`. It can't fail a
+  release. Other computers keep Software's daily check: `phosphor-repo` installs no background job, because PackageKit
+  can only refresh every repository at once, and hourly downloads on other people's computers aren't ours to decide.

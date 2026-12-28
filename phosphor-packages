@@ -9,6 +9,7 @@
   phosphor-packages audit FILE.rpm    does this package meet the app store and install standards?
   phosphor-packages rebuild           write the index and the store listings again, with no new packages
   phosphor-packages check             look at the public repository the way a user's computer does
+  phosphor-packages refresh           make GNOME Software on this computer show the newest apps now
 
 What `add` does: takes the RPM from the app's published GitHub release (or, before there is one,
 from its newest `rpm-VERSION` branch), checks it against the SHA256SUMS beside it, checks its store
@@ -30,6 +31,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.request
 from pathlib import Path
 
@@ -436,6 +438,43 @@ def push(message):
     run("git", "-C", HERE, "push", "-q", "-u", "origin", "main")
 
 
+def refresh(limit=720):
+    """Wait until GitHub serves the index just pushed, then have this computer's store read it.
+
+    GNOME Software looks at repositories once a day, so whoever publishes would not see the result
+    before tomorrow. The release is done by now: nothing in here may make it fail.
+    """
+    ours, there = (WEB / "rpm" / "repodata" / "repomd.xml").read_bytes(), None
+    say("Waiting for GitHub to show it. Usually 1 to 2 minutes, 10 at most. Ctrl+C skips this; the release is done.")
+    try:
+        end = time.monotonic() + limit
+        while True:
+            try:
+                with urllib.request.urlopen(f"{SITE}/rpm/repodata/repomd.xml", timeout=30) as r:
+                    there = r.read()
+            except OSError:
+                pass
+            if there == ours:
+                break
+            if time.monotonic() > end:
+                print("    GitHub still shows the old list. Later, run:  phosphor-packages refresh")
+                return
+            time.sleep(10)
+        if not shutil.which("pkcon"):
+            say("It's live. (No PackageKit here, so there is no software store to refresh.)")
+            return
+        say("It's live. Refreshing the software store on this computer")
+        if run("pkcon", "refresh", "force", quiet=True, check=False).returncode:
+            print("    That didn't work. Try it by hand:  pkcon refresh force")
+            return
+        if shutil.which("gnome-software"):
+            # It keeps the old list in memory until it is started again.
+            run("gnome-software", "--quit", quiet=True, check=False)
+        say("Done. Open Software and search for: phosphor")
+    except KeyboardInterrupt:
+        print("\n    Skipped. Later, run:  phosphor-packages refresh")
+
+
 # ---- commands -------------------------------------------------------------------------
 
 
@@ -454,7 +493,8 @@ def cmd_add(apps):
         setup_package(fpr, packages)
         build_index(packages, fpr)
         push("Add " + ", ".join(new) if new else "Finish the last update")
-        say(f"Pushed. GitHub takes a minute or two to show it: {SITE}")
+        say(f"Pushed: {SITE}")
+        refresh()
     else:
         say("Nothing new.")
 
@@ -467,7 +507,8 @@ def cmd_rebuild():
         raise Stop("there are no packages in the repository yet")
     build_index(packages, fpr)
     push("Rebuild the index and the store listings")
-    say(f"Pushed. GitHub takes a minute or two to show it: {SITE}")
+    say(f"Pushed: {SITE}")
+    refresh()
 
 
 def cmd_add_all():
@@ -547,9 +588,14 @@ def cmd_check():
         raise Stop(f"{bad} packages can't be downloaded")
 
 
+def cmd_refresh():
+    run("git", "-C", HERE, "pull", "-q", "--ff-only", "origin", "main")
+    refresh()
+
+
 def main(args):
     os.environ.setdefault("GPG_TTY", os.ttyname(0) if os.isatty(0) else "")
-    commands = {"setup": cmd_setup, "add-all": cmd_add_all, "rebuild": cmd_rebuild, "check": cmd_check}
+    commands = {"setup": cmd_setup, "add-all": cmd_add_all, "rebuild": cmd_rebuild, "check": cmd_check, "refresh": cmd_refresh}
     if len(args) == 1 and args[0] in commands:
         commands[args[0]]()
     elif len(args) >= 2 and args[0] == "add":
