@@ -130,5 +130,29 @@
   "tag": "phosphor-files-v0.1.2",
   "file": "phosphor-fi-0.1.2-1.el10.x86_64.rpm",
   "sha256": "3d87ba582983486943ed98f7aebbc27423a5b1145caf3b2838b12939f47b2ea0"
+ },
+ {
+  "app": "phosphor-notes",
+  "tag": "phosphor-notes-v0.1.0",
+  "file": "phosphor-notes-0.1.0-1.el10.x86_64.rpm",
+  "sha256": "7e198c847531e4e3625cdfaeb4031259636f44aaac2357f5b1d8f0fda1685d34"
+ },
+ {
+  "app": "phosphor-doctor",
+  "tag": "phosphor-doctor-v0.2.0",
+  "file": "phosphor-doctor-0.2.0-1.el10.x86_64.rpm",
+  "sha256": "99b49b3c706aa2cb5446f0d26d008b6c9b046b68a4d297839bed3e3907848f05"
+ },
+ {
+  "app": "phosphor-scan",
+  "tag": "phosphor-scan-v0.1.0",
+  "file": "phosphor-scan-0.1.0-1.el10.x86_64.rpm",
+  "sha256": "7753f874ef54bc2c7ddea935a6a10bf8bb6fd63542fb483692bdafca4bc493f4"
+ },
+ {
+  "app": "phosphor-rewind",
+  "tag": "phosphor-rewind-v0.1.0",
+  "file": "phosphor-rewind-0.1.0-1.el10.x86_64.rpm",
+  "sha256": "6e05d89d83dcd8d42c0882d3c257941f9fae0aee9bc7d8514bc2ff3976915fff"
  }
 ]

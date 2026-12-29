@@ -13,16 +13,20 @@
       <packagereq type="mandatory">phosphor-convert</packagereq>
       <packagereq type="mandatory">phosphor-date</packagereq>
       <packagereq type="mandatory">phosphor-doc-doc</packagereq>
+      <packagereq type="mandatory">phosphor-doctor</packagereq>
       <packagereq type="mandatory">phosphor-fi</packagereq>
       <packagereq type="mandatory">phosphor-film</packagereq>
       <packagereq type="mandatory">phosphor-host</packagereq>
       <packagereq type="mandatory">phosphor-local-ai</packagereq>
       <packagereq type="mandatory">phosphor-mic</packagereq>
       <packagereq type="mandatory">phosphor-network</packagereq>
+      <packagereq type="mandatory">phosphor-notes</packagereq>
       <packagereq type="mandatory">phosphor-petra-installer</packagereq>
       <packagereq type="mandatory">phosphor-photo</packagereq>
       <packagereq type="mandatory">phosphor-react</packagereq>
       <packagereq type="mandatory">phosphor-read</packagereq>
+      <packagereq type="mandatory">phosphor-rewind</packagereq>
+      <packagereq type="mandatory">phosphor-scan</packagereq>
       <packagereq type="mandatory">phosphor-terminal</packagereq>
     </packagelist>
   </group>
