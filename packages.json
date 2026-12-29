@@ -112,5 +112,17 @@
   "tag": "phosphor-film-v0.2.1",
   "file": "phosphor-film-0.2.1-1.el10.x86_64.rpm",
   "sha256": "525bc0ba44199e582b27e80d915a4042765178067b923bc4bb824cda97ec9ff3"
+ },
+ {
+  "app": "phosphor-host",
+  "tag": "phosphor-host-v0.1.0",
+  "file": "phosphor-host-0.1.0-1.el10.x86_64.rpm",
+  "sha256": "023b8f812fd72bdca225c5cd1efbd826a9aa3361555e0cd2040204fcdd45415f"
+ },
+ {
+  "app": "phosphor-repo",
+  "tag": "phosphor-repo-v2",
+  "file": "phosphor-repo-2-1.noarch.rpm",
+  "sha256": "d8df9756f8bc3215270dbfce223f01cb6fdc383451c6259a80fcbca74b64f167"
  }
 ]
