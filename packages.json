@@ -160,5 +160,11 @@
   "tag": "phosphor-watch-v0.2.0",
   "file": "phosphor-watch-0.2.0-1.el10.x86_64.rpm",
   "sha256": "4e97c52fa34580119388112db0a211df941e0bbff3dddf200fef9cb16cefb794"
+ },
+ {
+  "app": "phosphor",
+  "tag": "phosphor-v0.19.1",
+  "file": "phosphor-local-ai-0.19.1-1.el10.x86_64.rpm",
+  "sha256": "2b2b0def299328a7583068beea2ad9fc9442ce4246343f50a2043a1e647e03a5"
  }
 ]
