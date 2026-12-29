@@ -154,5 +154,11 @@
   "tag": "phosphor-rewind-v0.1.0",
   "file": "phosphor-rewind-0.1.0-1.el10.x86_64.rpm",
   "sha256": "6e05d89d83dcd8d42c0882d3c257941f9fae0aee9bc7d8514bc2ff3976915fff"
+ },
+ {
+  "app": "phosphor-watch",
+  "tag": "phosphor-watch-v0.2.0",
+  "file": "phosphor-watch-0.2.0-1.el10.x86_64.rpm",
+  "sha256": "4e97c52fa34580119388112db0a211df941e0bbff3dddf200fef9cb16cefb794"
  }
 ]
