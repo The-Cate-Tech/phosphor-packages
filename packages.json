@@ -124,5 +124,11 @@
   "tag": "phosphor-repo-v2",
   "file": "phosphor-repo-2-1.noarch.rpm",
   "sha256": "d8df9756f8bc3215270dbfce223f01cb6fdc383451c6259a80fcbca74b64f167"
+ },
+ {
+  "app": "phosphor-files",
+  "tag": "phosphor-files-v0.1.2",
+  "file": "phosphor-fi-0.1.2-1.el10.x86_64.rpm",
+  "sha256": "3d87ba582983486943ed98f7aebbc27423a5b1145caf3b2838b12939f47b2ea0"
  }
 ]
