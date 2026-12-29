@@ -166,5 +166,11 @@
   "tag": "phosphor-v0.19.1",
   "file": "phosphor-local-ai-0.19.1-1.el10.x86_64.rpm",
   "sha256": "2b2b0def299328a7583068beea2ad9fc9442ce4246343f50a2043a1e647e03a5"
+ },
+ {
+  "app": "phosphor-network",
+  "tag": "phosphor-network-v0.1.2",
+  "file": "phosphor-network-0.1.2-1.el10.x86_64.rpm",
+  "sha256": "0a5a8c35cf22d70b4b0237f37353a10ea0d5e21477f7f949796b9db9cde82bca"
  }
 ]
