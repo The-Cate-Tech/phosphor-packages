@@ -178,5 +178,11 @@
   "tag": "phosphor-v0.19.3",
   "file": "phosphor-local-ai-0.19.3-1.el10.x86_64.rpm",
   "sha256": "25c64947ac84a630e8cf682c5f405f523b9d749000d3f7c5da493bcdf1fecb90"
+ },
+ {
+  "app": "phosphor-scan",
+  "tag": "phosphor-scan-v0.1.1",
+  "file": "phosphor-scan-0.1.1-1.el10.x86_64.rpm",
+  "sha256": "63bf478c032402bbb22265a10f0403106fbab5683e233a276aadb3d3d7c63d4a"
  }
 ]
