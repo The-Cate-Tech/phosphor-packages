@@ -28,6 +28,8 @@
       <packagereq type="mandatory">phosphor-read</packagereq>
       <packagereq type="mandatory">phosphor-rewind</packagereq>
       <packagereq type="mandatory">phosphor-scan</packagereq>
+      <packagereq type="mandatory">phosphor-share</packagereq>
+      <packagereq type="mandatory">phosphor-shield</packagereq>
       <packagereq type="mandatory">phosphor-terminal</packagereq>
       <packagereq type="mandatory">phosphor-watch</packagereq>
     </packagelist>

@@ -202,5 +202,17 @@
   "tag": "phosphor-react-v0.1.1",
   "file": "phosphor-react-0.1.1-1.el10.x86_64.rpm",
   "sha256": "24625d22a80120392a39619728ea684fe4231af221542225f197493ec93c9e3e"
+ },
+ {
+  "app": "phosphor-shield",
+  "tag": "phosphor-shield-v0.1.0",
+  "file": "phosphor-shield-0.1.0-1.el10.x86_64.rpm",
+  "sha256": "783ac72233e08279fc871367050510d9543f15c6d2ae6f44cf3f4bff0ae3ef6d"
+ },
+ {
+  "app": "phosphor-share",
+  "tag": "phosphor-share-v0.1.0",
+  "file": "phosphor-share-0.1.0-1.el10.x86_64.rpm",
+  "sha256": "223cdedec250dfa1d1dc3729ab3253ec76233a922f2a0ab5f5363db4c55f3437"
  }
 ]
