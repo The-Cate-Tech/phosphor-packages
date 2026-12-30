@@ -196,5 +196,11 @@
   "tag": "phosphor-rewind-v0.2.0",
   "file": "phosphor-rewind-0.2.0-1.el10.x86_64.rpm",
   "sha256": "4b5acab044fe8d166bfb22fd3813aef98c0dc12f2a73e7582c7b43d25b73b25c"
+ },
+ {
+  "app": "phosphor-react",
+  "tag": "phosphor-react-v0.1.1",
+  "file": "phosphor-react-0.1.1-1.el10.x86_64.rpm",
+  "sha256": "24625d22a80120392a39619728ea684fe4231af221542225f197493ec93c9e3e"
  }
 ]
