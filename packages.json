@@ -190,5 +190,11 @@
   "tag": "phosphor-disk-v0.1.0",
   "file": "phosphor-disk-0.1.0-1.el10.x86_64.rpm",
   "sha256": "34779cbb931887d1a16c9ab0eae43d9e8c240d703024661bd782d2453f94604c"
+ },
+ {
+  "app": "phosphor-rewind",
+  "tag": "phosphor-rewind-v0.2.0",
+  "file": "phosphor-rewind-0.2.0-1.el10.x86_64.rpm",
+  "sha256": "4b5acab044fe8d166bfb22fd3813aef98c0dc12f2a73e7582c7b43d25b73b25c"
  }
 ]
