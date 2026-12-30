@@ -12,6 +12,7 @@
       <packagereq type="mandatory">phosphor-calculator</packagereq>
       <packagereq type="mandatory">phosphor-convert</packagereq>
       <packagereq type="mandatory">phosphor-date</packagereq>
+      <packagereq type="mandatory">phosphor-disk</packagereq>
       <packagereq type="mandatory">phosphor-doc-doc</packagereq>
       <packagereq type="mandatory">phosphor-doctor</packagereq>
       <packagereq type="mandatory">phosphor-fi</packagereq>

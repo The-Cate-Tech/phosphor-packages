@@ -184,5 +184,11 @@
   "tag": "phosphor-scan-v0.1.1",
   "file": "phosphor-scan-0.1.1-1.el10.x86_64.rpm",
   "sha256": "63bf478c032402bbb22265a10f0403106fbab5683e233a276aadb3d3d7c63d4a"
+ },
+ {
+  "app": "phosphor-disk",
+  "tag": "phosphor-disk-v0.1.0",
+  "file": "phosphor-disk-0.1.0-1.el10.x86_64.rpm",
+  "sha256": "34779cbb931887d1a16c9ab0eae43d9e8c240d703024661bd782d2453f94604c"
  }
 ]
