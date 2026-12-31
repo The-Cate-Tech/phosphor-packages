@@ -268,5 +268,11 @@
   "tag": "phosphor-mic-v0.2.0",
   "file": "phosphor-mic-0.2.0-1.el10.x86_64.rpm",
   "sha256": "de06c82bbc98d39cbc1a4fc9090416f492a723be3370529fab6b081b1ba62be1"
+ },
+ {
+  "app": "phosphor-text",
+  "tag": "phosphor-text-v0.1.0",
+  "file": "phosphor-text-0.1.0-1.el10.x86_64.rpm",
+  "sha256": "c381f20cb9dbe8505e6dfcd74e353efa74b8eae1e570b1bd9cd8e9842812c5fd"
  }
 ]
