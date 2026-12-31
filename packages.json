@@ -220,5 +220,11 @@
   "tag": "petra-setup-v0.5.0",
   "file": "phosphor-petra-installer-0.5.0-1.el10.x86_64.rpm",
   "sha256": "dd91da3dd1654ce542e8cb9271a92b905166bb6433ccf8250de5c16971659b13"
+ },
+ {
+  "app": "phosphor-climb",
+  "tag": "phosphor-climb-v0.2.0",
+  "file": "phosphor-climb-0.2.0-1.el10.x86_64.rpm",
+  "sha256": "e0a8bfd862185ac758d4a77a6bf71d580b15131ed591b155bf4ac4cd96906f21"
  }
 ]
