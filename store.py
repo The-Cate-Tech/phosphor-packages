@@ -21,6 +21,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ORIGIN = "phosphor"
+CACHED = 64   # the one icon size the repository can carry (see catalogue)
 FAMILY = "Phosphor"      # the first word of every app's name (P15)
 KEEP = re.compile(r"usr/share/(metainfo|appdata|applications)/[^/]+\.(xml|desktop)$|usr/share/icons/hicolor/(\d+x\d+|scalable)/apps/[^/]+$")
 CATEGORIES = {"AudioVideo", "Audio", "Video", "Development", "Education", "Game", "Graphics", "Network", "Office", "Science", "Settings", "System", "Utility"}
@@ -265,12 +266,11 @@ def component(l, icon_dir, site):
     pkg.text = l.package
     c.insert(1, pkg)
     ident = l.text("id")
-    for size in (64, 128):
-        folder = icon_dir / f"{size}x{size}"
-        folder.mkdir(parents=True, exist_ok=True)
-        if png(l, size, folder / f"{ident}.png"):
-            ET.SubElement(c, "icon", type="cached", width=str(size), height=str(size)).text = f"{ident}.png"
-    # Rocky's PackageKit doesn't unpack the icon archive, so the web page's copy is offered as well.
+    folder = icon_dir / f"{CACHED}x{CACHED}"
+    folder.mkdir(parents=True, exist_ok=True)
+    if png(l, CACHED, folder / f"{ident}.png"):
+        ET.SubElement(c, "icon", type="cached", width=str(CACHED), height=str(CACHED)).text = f"{ident}.png"
+    # A second source for the icon, and the larger size: the web page's copy.
     ET.SubElement(c, "icon", type="remote", width="128", height="128").text = f"{site}/icons/{l.package}.png"
     for tag, one, key in (("categories", "category", "Categories"), ("keywords", "keyword", "Keywords")):
         values = [v for v in (l.desktop or {}).get(key, "").split(";") if v and v not in ("GTK", "GNOME", "Qt", "Core")]
@@ -288,7 +288,13 @@ def component(l, icon_dir, site):
 
 
 def catalogue(listings, into, site):
-    """Writes appstream.xml.gz and appstream-icons.tar.gz into the repodata folder."""
+    """Writes appstream.xml.gz and appstream-icons-64x64.tar.gz into the repodata folder.
+
+    The icon archive has to be exactly this (P22): gzip'd, "icons-64x64" in its name, the PNGs
+    at the top level. dnf's library hands the file to libappstream, which takes the size from
+    the name and refuses anything else, and then no icon reaches /var/cache/swcatalog, where
+    KDE Discover and GNOME Software look. One archive means one size: dnf's library fetches only
+    the type named `appstream-icons`. The 128 pixel icon comes from the web page."""
     root = ET.Element("components", version="1.0", origin=ORIGIN)
     with tempfile.TemporaryDirectory() as d:
         icons = Path(d)
@@ -297,11 +303,11 @@ def catalogue(listings, into, site):
         ET.indent(root, " ")
         xml = Path(into) / "appstream.xml.gz"
         xml.write_bytes(gzip.compress(b'<?xml version="1.0" encoding="UTF-8"?>\n' + ET.tostring(root, encoding="utf-8"), mtime=0))
-        tar = Path(into) / "appstream-icons.tar.gz"
+        tar = Path(into) / f"appstream-icons-{CACHED}x{CACHED}.tar.gz"
         raw = io.BytesIO()
         with tarfile.open(fileobj=raw, mode="w") as t:
-            for p in sorted(icons.rglob("*.png")):
-                info = tarfile.TarInfo(str(p.relative_to(icons)))
+            for p in sorted((icons / f"{CACHED}x{CACHED}").glob("*.png")):
+                info = tarfile.TarInfo(p.name)
                 info.size, info.mode = p.stat().st_size, 0o644
                 t.addfile(info, io.BytesIO(p.read_bytes()))
         tar.write_bytes(gzip.compress(raw.getvalue(), mtime=0))

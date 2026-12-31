@@ -84,14 +84,34 @@ Two things follow from this table:
 * The listing rules in STANDARDS.md stay as they are; both managers read the same AppStream data.
 * Every app's catalogue entry has a **remote** icon (an https address) as well as cached ones, and pictures at https
   addresses on the app's `main` branch.
-* **Open, found 2026-12-30:** the repository publishes its icons as one uncompressed tar with `64x64/` and `128x128/`
-  folders. dnf's library hands that file to libappstream, which refuses it ("Can not process files of this type"), so
-  no icon reaches /var/cache/swcatalog and Discover shows a generic one. libappstream accepts a gzip'd tar whose name
-  contains `icons-64x64` with the PNGs at the top level. A test repository built that way
-  (`modifyrepo_c --compress --compress-type=gz --mdtype=appstream-icons appstream-icons-64x64.tar repodata`) put the
-  icon in place and Discover showed it. dnf's library fetches only the types named exactly `appstream` and
-  `appstream-icons`, so there is room for one size. Still to do: build the index that way in this tool, then check
-  GNOME Software (P18's icon step may become unnecessary) and pictures in Discover.
+* **The repository's icon file has to be in the one layout libappstream accepts** (found and fixed 2026-12-30, P22).
+  dnf's library hands the file to libappstream, which takes the icon size from the file's name. The repository
+  published `...-appstream-icons.tar.gz` with `64x64/` and `128x128/` folders inside; libappstream answered "Unable to
+  find valid icon size in icon tarball name", no icon reached /var/cache/swcatalog, and KDE Discover showed a generic
+  icon for every Phosphor app. It accepts a gzip'd tar with `icons-64x64` in its name and the PNGs at the top level,
+  and dnf's library fetches only the type named exactly `appstream-icons`, so the repository carries one size, 64
+  pixels; the 128 pixel icon is the remote one.
+  Tested on Rocky 10.3 with this repository's real index of that evening (29 apps), signed, served locally: with the
+  old layout 0 icons were installed; with the new one 29, and both KDE Discover 6.7.5 and GNOME Software 47.5 showed
+  every app's own icon with no network at all. The 12 apps seen in the two windows had the right icon; the rest were
+  counted, not looked at. Not tested: pictures in Discover (the test had no network), Fedora.
+  It takes effect when the index is next built: `git -C ~/Documents/phosphor-packages pull`, then
+  `phosphor-packages rebuild`. (Pull first: `rebuild` loads its own code before it pulls.)
+
+## Fedora: on the roadmap, not started
+
+Decided by Dennis on 2026-12-30: RHEL and its family stay the main target, because bringing enterprise Linux to
+ordinary users is the point of the suite. Fedora comes second and is tested when the hardware for it is set up.
+
+1. **Two Fedora virtual machines** (Workstation and KDE) on the Rocky NAS with the Ryzen 8700G, through KVM and
+   Cockpit; the NAS itself stays on Rocky. Each gets a clean snapshot to roll back to.
+2. **Fedora builds through COPR**, from the same spec files, for the current Fedora releases and EPEL 10. Not scoped:
+   which apps build there as they are, and what the bundled parts (Local AI's Python and Qt, vendored Rust crates) need.
+3. **A third step in the update check for Fedora 44 and later**: ask the dnf5 daemon where PackageKit isn't there.
+4. **Read Fedora's packaging guidelines against the suite** and write the gap list (item 6 of the checklist below).
+5. **Flathub**, for the atomic desktops and for visibility in both stores everywhere.
+
+Until item 1 exists, every "not tested" in the table above that names Fedora stays as it is.
 
 ## For every change to an app, from now on
 

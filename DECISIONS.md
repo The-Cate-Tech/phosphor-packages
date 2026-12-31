@@ -65,6 +65,12 @@
   Phosphor Mic: dnf run by an ordinary account skips this signed repository and still exits with 0. KDE Discover is a
   target next to GNOME Software, and Fedora's and Red Hat's rules are ours. That file has the evidence, the options
   that were turned down, every software manager we know of on these systems, and the checklist for each change.
-- **P22. Open: the icon file is in a layout KDE Discover can't use.** Seen on Rocky 10.3 on 2026-12-30; the layout
-  that works is in SOFTWARE-MANAGERS.md. Not changed yet, because it changes the signed index and GNOME Software must
-  be checked again afterwards.
+- **P22. The icon archive is `appstream-icons-64x64.tar.gz`, flat, one size** (2026-12-30). It was
+  `appstream-icons.tar.gz` with a folder per size, which libappstream refuses ("Unable to find valid icon size in icon
+  tarball name"): no icon reached /var/cache/swcatalog, KDE Discover showed a generic icon for every app, and GNOME
+  Software only had icons because of P18's workaround and the remote icon. The size has to be in the file's name, the
+  PNGs at the top level, and dnf's library fetches only the one type `appstream-icons`, so there is one size. Tested
+  with the real signed index of that day on Rocky 10.3: 0 icons installed before, 29 after, shown by Discover 6.7.5
+  and GNOME Software 47.5 without any network. P18's icon step stays for now: it also covers PCs that haven't
+  refreshed, and removing it wasn't tested. Details in SOFTWARE-MANAGERS.md.
+- **P23. RHEL first, Fedora on the roadmap** (Dennis, 2026-12-30). The list is in SOFTWARE-MANAGERS.md.
