@@ -214,5 +214,11 @@
   "tag": "phosphor-share-v0.1.0",
   "file": "phosphor-share-0.1.0-1.el10.x86_64.rpm",
   "sha256": "223cdedec250dfa1d1dc3729ab3253ec76233a922f2a0ab5f5363db4c55f3437"
+ },
+ {
+  "app": "petra-setup",
+  "tag": "petra-setup-v0.5.0",
+  "file": "phosphor-petra-installer-0.5.0-1.el10.x86_64.rpm",
+  "sha256": "dd91da3dd1654ce542e8cb9271a92b905166bb6433ccf8250de5c16971659b13"
  }
 ]
