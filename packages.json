@@ -280,5 +280,11 @@
   "tag": "phosphor-image-v0.1.0",
   "file": "phosphor-image-0.1.0-1.el10.x86_64.rpm",
   "sha256": "849fffafca8e08989b1a6a65bacf0eb44ca7481a531351abdc037ebb668d63ff"
+ },
+ {
+  "app": "phosphor-monitor",
+  "tag": "phosphor-monitor-v0.1.0",
+  "file": "phosphor-monitor-0.1.0-1.el10.x86_64.rpm",
+  "sha256": "59200a2b8b9a07f389aecda152d48a72190204d919e98ee656cf869eca0e62e7"
  }
 ]
