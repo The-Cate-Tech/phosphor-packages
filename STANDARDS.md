@@ -34,6 +34,13 @@ The RPM contains `/usr/share/metainfo/<app id>.metainfo.xml`, a desktop file and
 
 One main category in the desktop file. `appstreamcli validate` finds no errors or warnings.
 
+## It behaves with the software manager
+
+The full rule, with the reasons, is in [SOFTWARE-MANAGERS.md](SOFTWARE-MANAGERS.md). In short: an app's update check
+asks PackageKit, then dnf; it never accepts a key, installs anything or asks for a password to look; it opens Discover
+on KDE and GNOME Software elsewhere; and every release is checked in both stores. `audit` can't check this, so it is on
+the checklist in that file.
+
 ## Licensing
 
 - `project_license` in the metainfo is the app's own licence (GPL-3.0-or-later). The spec's `License:` also names the

@@ -60,3 +60,11 @@
   out of nowhere.
 - **P20. Every app that isn't for Android goes in here,** each new build of it, with its own icon showing in GNOME Software,
   unless Dennis says otherwise for that app (2026-12-27).
+- **P21. One rule for update checks and software managers, in SOFTWARE-MANAGERS.md** (Dennis, 2026-12-30). Apps ask
+  PackageKit and fall back to dnf; they never accept a key and never call a skipped repository "newest". Found with
+  Phosphor Mic: dnf run by an ordinary account skips this signed repository and still exits with 0. KDE Discover is a
+  target next to GNOME Software, and Fedora's and Red Hat's rules are ours. That file has the evidence, the options
+  that were turned down, every software manager we know of on these systems, and the checklist for each change.
+- **P22. Open: the icon file is in a layout KDE Discover can't use.** Seen on Rocky 10.3 on 2026-12-30; the layout
+  that works is in SOFTWARE-MANAGERS.md. Not changed yet, because it changes the signed index and GNOME Software must
+  be checked again afterwards.
