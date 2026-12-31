@@ -286,5 +286,11 @@
   "tag": "phosphor-monitor-v0.1.0",
   "file": "phosphor-monitor-0.1.0-1.el10.x86_64.rpm",
   "sha256": "59200a2b8b9a07f389aecda152d48a72190204d919e98ee656cf869eca0e62e7"
+ },
+ {
+  "app": "phosphor-search",
+  "tag": "phosphor-search-v0.1.0",
+  "file": "phosphor-search-0.1.0-1.el10.x86_64.rpm",
+  "sha256": "2aa44b155fcd31bf407660b63ce2f90220ac380b5a20e592ca1ad7870625b352"
  }
 ]
