@@ -234,9 +234,9 @@
   "sha256": "d06d9557ad05582b140212995637626c030af7044ab231c7e4a327147ccd4cb1"
  },
  {
-  "app": "phosphor-shot",
-  "tag": "phosphor-shot-v0.1.0",
-  "file": "phosphor-shot-0.1.0-1.el10.x86_64.rpm",
-  "sha256": "4595a9d490d7879137499c605e75728aaa4a2aa9c01b4a12bbdd0177080c4d5d"
+  "app": "phosphor-show",
+  "tag": "phosphor-show-v0.1.0",
+  "file": "phosphor-show-0.1.0-1.el10.x86_64.rpm",
+  "sha256": "e6c5721fc72b63d2180043e466abc38942bfc6388e492826bed7a92ec017d459"
  }
 ]

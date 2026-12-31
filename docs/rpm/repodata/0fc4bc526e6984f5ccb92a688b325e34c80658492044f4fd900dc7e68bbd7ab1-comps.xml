@@ -31,7 +31,7 @@
       <packagereq type="mandatory">phosphor-scan</packagereq>
       <packagereq type="mandatory">phosphor-share</packagereq>
       <packagereq type="mandatory">phosphor-shield</packagereq>
-      <packagereq type="mandatory">phosphor-shot</packagereq>
+      <packagereq type="mandatory">phosphor-show</packagereq>
       <packagereq type="mandatory">phosphor-terminal</packagereq>
       <packagereq type="mandatory">phosphor-watch</packagereq>
     </packagelist>
