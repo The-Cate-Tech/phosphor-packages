@@ -262,5 +262,11 @@
   "tag": "Lin2Win-v0.1.3",
   "file": "phosphor-lin2win-0.1.3-1.x86_64.rpm",
   "sha256": "3533f71a750137c2d566bf67b2d9a56614a8aa8ccd03680c7ef036e8e03ed376"
+ },
+ {
+  "app": "phosphor-mic",
+  "tag": "phosphor-mic-v0.2.0",
+  "file": "phosphor-mic-0.2.0-1.el10.x86_64.rpm",
+  "sha256": "de06c82bbc98d39cbc1a4fc9090416f492a723be3370529fab6b081b1ba62be1"
  }
 ]
