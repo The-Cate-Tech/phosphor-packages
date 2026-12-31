@@ -93,7 +93,7 @@ Two things follow from this table:
   pixels; the 128 pixel icon is the remote one.
   Tested on Rocky 10.3 with this repository's real index of that evening (29 apps), signed, served locally: with the
   old layout 0 icons were installed; with the new one 29, and both KDE Discover 6.7.5 and GNOME Software 47.5 showed
-  every app's own icon with no network at all. The 12 apps seen in the two windows had the right icon; the rest were
+  every app's own icon with no network at all. The nine apps visible in the two windows each showed an icon carrying their own name; the rest were
   counted, not looked at. Not tested: pictures in Discover (the test had no network), Fedora.
   It takes effect when the index is next built: `git -C ~/Documents/phosphor-packages pull`, then
   `phosphor-packages rebuild`. (Pull first: `rebuild` loads its own code before it pulls.)
