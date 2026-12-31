@@ -136,8 +136,18 @@ served from the same machine.
 | PackageKit 1.4.1, dnf5 backend: `pkcon search name phosphor` | lists it as installed from "phosphor" |
 | The app itself, with Fedora's GTK 4.24, libadwaita 1.10 and WebKitGTK 2.54.5 | its self-test and its 16-check proof pass (the swap check is skipped in a container) |
 
+The same day, a second fresh Fedora 45 container got the **live** repository, the way the web page says:
+
+| What | How it went |
+|---|---|
+| `sudo dnf install https://the-cate-tech.github.io/phosphor-packages/phosphor-repo.rpm` (version 2) | installs; dnf5 imports the key from the file, accepts the signed index and lists every app |
+| Can Fedora 45 meet what every app requires? `dnf install --assumeno 'phosphor-*'`, so nothing was installed | all but one. **Phosphor Read 0.1.2 can't be installed on Fedora 45:** it requires `libqpdf.so.29`, and Fedora 45 has `libqpdf.so.30` (qpdf 12.4). dnf offers Read 0.1.1 in its place. Read needs a Fedora build |
+
+That second table is about requirements only. It doesn't say that any other app starts or works on Fedora. The
+`phosphor-refresh` timer in the setup package wasn't looked at there (no login session in a container).
+
 Not looked at: an update from one version to the next, the update check's answer on Fedora (Phosphor Search has no
-update button), a second app, Fedora 44 or 46, an Atomic desktop, a real screen.
+update button), a second app running, Fedora 44 or 46, an Atomic desktop, a real screen.
 
 ## For every change to an app, from now on
 
