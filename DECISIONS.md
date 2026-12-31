@@ -74,3 +74,9 @@
   and GNOME Software 47.5 without any network. P18's icon step stays for now: it also covers PCs that haven't
   refreshed, and removing it wasn't tested. Details in SOFTWARE-MANAGERS.md.
 - **P23. RHEL first, Fedora on the roadmap** (Dennis, 2026-12-30). The list is in SOFTWARE-MANAGERS.md.
+- **P24. The store check can be repeated from this repository** (2026-12-31). `tests/store/` builds a throwaway copy
+  of the repository around any RPM with the tool's own code and a throwaway key, makes a container "a PC with the
+  repository", and takes pictures of GNOME Software and KDE Discover on a virtual display. Made for Phosphor Search
+  0.1.0, because SOFTWARE-MANAGERS.md asks for this look before every release and each chat had been working it out
+  again. `make-test-repo.py` refuses a real clone, so the throwaway key's name can't land in the real one. The same
+  run gave the first Fedora results (Fedora 45, a container); they are in SOFTWARE-MANAGERS.md.

@@ -42,6 +42,7 @@ The first time, `dnf` shows the signing key and asks whether to trust it. Answer
 
 `phosphor-release APP --publish` runs `add` by itself. What a package needs: [STANDARDS.md](STANDARDS.md).
 Why it works this way: [DECISIONS.md](DECISIONS.md).
+To see an RPM in GNOME Software and KDE Discover before it is published: [tests/store/README.md](tests/store/README.md).
 
 ## Only the RPMs
 

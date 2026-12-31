@@ -59,15 +59,17 @@ What the chosen option costs: PackageKit answers from its cache, so the answer c
 ## Every software manager on these systems
 
 "Tested" means with a Phosphor package, by the date given. Everything else is from the projects' own documentation or
-general knowledge and is marked so. Nothing here was tested on Fedora itself yet.
+general knowledge and is marked so. On Fedora there is one test so far: Phosphor Search 0.1.0 in a Fedora 45
+container on 2026-12-31, from a test copy of this repository (see "A first look at Fedora" below). Nothing was tried on
+a real Fedora desktop.
 
 | Software manager | Where you meet it | How it gets RPM information | State for Phosphor |
 |---|---|---|---|
 | GNOME Software | RHEL, Rocky, Alma 10 desktops | PackageKit, which uses dnf's library | Tested on Rocky 10.3: search, page, icon, pictures, updates (2026-12-23 to 12-27) |
-| GNOME Software | Fedora Workstation 44 and later | Its own dnf5 plugin, no longer PackageKit ([Fedora discussion](https://discussion.fedoraproject.org/t/about-gnome-softwares-integration-with-packagekit-and-dnf/191528)) | **Not tested.** `pkcon` may be missing or stale there, so step 3 answers. A third step that asks the dnf5 daemon is not written yet |
-| KDE Discover | Fedora KDE; RHEL family with KDE from EPEL | PackageKit (on Fedora 44 with a dnf5 backend, [Fedora change](https://fedoraproject.org/wiki/Changes/PackageKit-DNF5)), and the shared AppStream catalogue in /var/cache/swcatalog | Tested on Rocky 10.3 with Discover 6.7.5 (2026-12-30): found by name and summary; **generic icon** until the repository's icon file is fixed, see below |
+| GNOME Software | Fedora Workstation 44 and later | Its own dnf5 plugin, no longer PackageKit ([Fedora discussion](https://discussion.fedoraproject.org/t/about-gnome-softwares-integration-with-packagekit-and-dnf/191528)) | One test, in a container (2026-12-31, Fedora 45, GNOME Software 51.1): found by "phosphor", own icon, pictures, shown as installed. Not on a real desktop. `pkcon` may be missing or stale there, so step 3 answers. A third step that asks the dnf5 daemon is not written yet |
+| KDE Discover | Fedora KDE; RHEL family with KDE from EPEL | PackageKit (on Fedora 44 with a dnf5 backend, [Fedora change](https://fedoraproject.org/wiki/Changes/PackageKit-DNF5)), and the shared AppStream catalogue in /var/cache/swcatalog | Tested on Rocky 10.3 with Discover 6.7.5: found by name and summary (2026-12-30); own icon, version and pictures since the icon file was fixed, see below (2026-12-31, Phosphor Search, a test copy). One test on Fedora 45 in a container (Discover 6.8.4, PackageKit 1.4.1 with the dnf5 backend, 2026-12-31): the app's page with its icon, version and pictures |
 | Cockpit (web console, "Software updates") | RHEL family servers | PackageKit | Not tested. It lists package updates by name; needs nothing from us |
-| `dnf` in a terminal | everywhere | directly | Tested throughout on Rocky 10.3. Fedora's dnf5: not tested |
+| `dnf` in a terminal | everywhere | directly | Tested throughout on Rocky 10.3. Fedora 45's dnf5: one test in a container (2026-12-31): it installed Phosphor Search from a signed test copy of this repository, with the key and signature checks on |
 | dnfdragora | some Fedora spins | a dnf service | Not checked |
 | COSMIC Store | Fedora COSMIC | believed to be PackageKit plus Flatpak | Not checked |
 | Atomic desktops (Silverblue, Kinoite, Bazzite and its Bazaar store), RHEL image mode | Fedora Atomic, bootc systems | Apps come as **Flatpaks**, in practice from Flathub. RPMs are layered only by people who know why | Our repository doesn't reach these people. The route is a Flathub listing; our listings are already written to Flathub's guidelines (STANDARDS.md) |
@@ -77,7 +79,9 @@ Two things follow from this table:
 
 * **Flathub is the biggest gap.** It is the one catalogue GNOME Software, Discover and the atomic desktops all show.
 * **Fedora needs its own builds.** This repository carries builds made on and for RHEL 10. The usual route to Fedora
-  builds, and the usual step before official Fedora packaging, is COPR. Not scoped yet.
+  builds, and the usual step before official Fedora packaging, is COPR. Not scoped yet. One RHEL 10 build has been
+  tried on Fedora as it is (Phosphor Search 0.1.0 on Fedora 45, see below): it installed and its tests passed. That is
+  one small app with few libraries, not a promise for the others.
 
 ## The rule for being visible (GNOME Software and KDE Discover)
 
@@ -94,7 +98,10 @@ Two things follow from this table:
   Tested on Rocky 10.3 with this repository's real index of that evening (29 apps), signed, served locally: with the
   old layout 0 icons were installed; with the new one 29, and both KDE Discover 6.7.5 and GNOME Software 47.5 showed
   every app's own icon with no network at all. The nine apps visible in the two windows each showed an icon carrying their own name; the rest were
-  counted, not looked at. Not tested: pictures in Discover (the test had no network), Fedora.
+  counted, not looked at. Not tested then: pictures in Discover (the test had no network), Fedora.
+  On 2026-12-31, with Phosphor Search in a test copy of the repository, Discover showed the pictures on Rocky 10.3 and
+  on Fedora 45 (the pictures were served from the test machine, because the app's repo wasn't public yet).
+  The steps and scripts for this check are in `tests/store/`.
   It takes effect when the index is next built: `git -C ~/Documents/phosphor-packages pull`, then
   `phosphor-packages rebuild`. (Pull first: `rebuild` loads its own code before it pulls.)
 
@@ -111,7 +118,26 @@ ordinary users is the point of the suite. Fedora comes second and is tested when
 4. **Read Fedora's packaging guidelines against the suite** and write the gap list (item 6 of the checklist below).
 5. **Flathub**, for the atomic desktops and for visibility in both stores everywhere.
 
-Until item 1 exists, every "not tested" in the table above that names Fedora stays as it is.
+Until item 1 exists, nothing counts as tested on a real Fedora desktop.
+
+### A first look at Fedora (2026-12-31, a container, one app)
+
+Done by Claude while checking Phosphor Search 0.1.0 for release. A `fedora:45` container, not a desktop: no systemd,
+no login session, no screen, an ordinary user for everything that isn't an install. The repository was a test copy
+made with this repository's own tool (`tests/store/`), holding that one package, signed with a throwaway key and
+served from the same machine.
+
+| What | How it went |
+|---|---|
+| `dnf install phosphor-search` (dnf5 5.4), index and package signature checks on | installs the RHEL 10 build; asks to import the key once |
+| The catalogue and the icon through dnf5's appstream plugin | both arrive in /var/cache/swcatalog, so the icon file's layout (P22) suits dnf5 too |
+| GNOME Software 51.1, which uses its dnf5 plugin (there is no PackageKit plugin in the package) | found by "phosphor", own icon, the page with both pictures, "Installed" |
+| KDE Discover 6.8.4 | the app's page: icon, version 0.1.0-1.el10, pictures, Launch |
+| PackageKit 1.4.1, dnf5 backend: `pkcon search name phosphor` | lists it as installed from "phosphor" |
+| The app itself, with Fedora's GTK 4.24, libadwaita 1.10 and WebKitGTK 2.54.5 | its self-test and its 16-check proof pass (the swap check is skipped in a container) |
+
+Not looked at: an update from one version to the next, the update check's answer on Fedora (Phosphor Search has no
+update button), a second app, Fedora 44 or 46, an Atomic desktop, a real screen.
 
 ## For every change to an app, from now on
 
@@ -122,7 +148,8 @@ Before a change to any Phosphor app is released:
 2. **Looking costs nothing.** Nothing the app does to *look* (updates, status, hardware) asks for a password, accepts
    a key or installs anything.
 3. **Both stores.** Check the listing in GNOME Software **and** in KDE Discover (Rocky 10 with `plasma-discover` from
-   EPEL is enough): found by "phosphor", own icon, pictures, the right version.
+   EPEL is enough): found by "phosphor", own icon, pictures, the right version. `tests/store/README.md` has the steps
+   for doing this before the app is published, on a machine without a screen.
 4. **Both desktops.** Anything that opens another program (software manager, file manager, settings) has a KDE
    answer as well as a GNOME one, and a plain fallback.
 5. **Standard repositories only.** Requires from BaseOS and AppStream, as STANDARDS.md says.
