@@ -238,5 +238,29 @@
   "tag": "phosphor-show-v0.1.0",
   "file": "phosphor-show-0.1.0-1.el10.x86_64.rpm",
   "sha256": "e6c5721fc72b63d2180043e466abc38942bfc6388e492826bed7a92ec017d459"
+ },
+ {
+  "app": "phosphor-shot",
+  "tag": "phosphor-shot-v0.1.0",
+  "file": "phosphor-shot-0.1.0-1.el10.x86_64.rpm",
+  "sha256": "4595a9d490d7879137499c605e75728aaa4a2aa9c01b4a12bbdd0177080c4d5d"
+ },
+ {
+  "app": "phosphor-drivers",
+  "tag": "phosphor-drivers-v0.2.0",
+  "file": "phosphor-drivers-0.2.0-1.el10.x86_64.rpm",
+  "sha256": "2766b46e721833d5feb5867a8e3d9e6f6dad203a7d99d4cbe7e66183aee36ab3"
+ },
+ {
+  "app": "phosphor-burn",
+  "tag": "phosphor-burn-v0.2.0",
+  "file": "phosphor-burn-0.2.0-1.el10.x86_64.rpm",
+  "sha256": "7d88f41a6f4223b3d11143a4466d8d38b02354a04890c74b5b69f90f207fcfac"
+ },
+ {
+  "app": "Lin2Win",
+  "tag": "Lin2Win-v0.1.3",
+  "file": "phosphor-lin2win-0.1.3-1.x86_64.rpm",
+  "sha256": "3533f71a750137c2d566bf67b2d9a56614a8aa8ccd03680c7ef036e8e03ed376"
  }
 ]

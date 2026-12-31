@@ -8,7 +8,7 @@
     <default>false</default>
     <uservisible>true</uservisible>
     <packagelist>
-      <packagereq type="mandatory">lin2win</packagereq>
+      <packagereq type="mandatory">phosphor-burn</packagereq>
       <packagereq type="mandatory">phosphor-calculator</packagereq>
       <packagereq type="mandatory">phosphor-climb</packagereq>
       <packagereq type="mandatory">phosphor-convert</packagereq>
@@ -16,9 +16,11 @@
       <packagereq type="mandatory">phosphor-disk</packagereq>
       <packagereq type="mandatory">phosphor-doc-doc</packagereq>
       <packagereq type="mandatory">phosphor-doctor</packagereq>
+      <packagereq type="mandatory">phosphor-drivers</packagereq>
       <packagereq type="mandatory">phosphor-fi</packagereq>
       <packagereq type="mandatory">phosphor-film</packagereq>
       <packagereq type="mandatory">phosphor-host</packagereq>
+      <packagereq type="mandatory">phosphor-lin2win</packagereq>
       <packagereq type="mandatory">phosphor-local-ai</packagereq>
       <packagereq type="mandatory">phosphor-mic</packagereq>
       <packagereq type="mandatory">phosphor-network</packagereq>
@@ -31,6 +33,7 @@
       <packagereq type="mandatory">phosphor-scan</packagereq>
       <packagereq type="mandatory">phosphor-share</packagereq>
       <packagereq type="mandatory">phosphor-shield</packagereq>
+      <packagereq type="mandatory">phosphor-shot</packagereq>
       <packagereq type="mandatory">phosphor-show</packagereq>
       <packagereq type="mandatory">phosphor-terminal</packagereq>
       <packagereq type="mandatory">phosphor-watch</packagereq>
