@@ -226,5 +226,11 @@
   "tag": "phosphor-climb-v0.2.0",
   "file": "phosphor-climb-0.2.0-1.el10.x86_64.rpm",
   "sha256": "e0a8bfd862185ac758d4a77a6bf71d580b15131ed591b155bf4ac4cd96906f21"
+ },
+ {
+  "app": "phosphor",
+  "tag": "phosphor-v0.20.0",
+  "file": "phosphor-local-ai-0.20.0-1.el10.x86_64.rpm",
+  "sha256": "d06d9557ad05582b140212995637626c030af7044ab231c7e4a327147ccd4cb1"
  }
 ]
