@@ -274,5 +274,11 @@
   "tag": "phosphor-text-v0.1.0",
   "file": "phosphor-text-0.1.0-1.el10.x86_64.rpm",
   "sha256": "c381f20cb9dbe8505e6dfcd74e353efa74b8eae1e570b1bd9cd8e9842812c5fd"
+ },
+ {
+  "app": "phosphor-image",
+  "tag": "phosphor-image-v0.1.0",
+  "file": "phosphor-image-0.1.0-1.el10.x86_64.rpm",
+  "sha256": "849fffafca8e08989b1a6a65bacf0eb44ca7481a531351abdc037ebb668d63ff"
  }
 ]

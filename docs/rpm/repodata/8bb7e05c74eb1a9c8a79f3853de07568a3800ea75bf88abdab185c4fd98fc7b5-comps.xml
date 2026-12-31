@@ -20,6 +20,7 @@
       <packagereq type="mandatory">phosphor-fi</packagereq>
       <packagereq type="mandatory">phosphor-film</packagereq>
       <packagereq type="mandatory">phosphor-host</packagereq>
+      <packagereq type="mandatory">phosphor-image</packagereq>
       <packagereq type="mandatory">phosphor-lin2win</packagereq>
       <packagereq type="mandatory">phosphor-local-ai</packagereq>
       <packagereq type="mandatory">phosphor-mic</packagereq>
