@@ -35,6 +35,7 @@
       <packagereq type="mandatory">phosphor-scan</packagereq>
       <packagereq type="mandatory">phosphor-search</packagereq>
       <packagereq type="mandatory">phosphor-share</packagereq>
+      <packagereq type="mandatory">phosphor-sheets</packagereq>
       <packagereq type="mandatory">phosphor-shield</packagereq>
       <packagereq type="mandatory">phosphor-shot</packagereq>
       <packagereq type="mandatory">phosphor-show</packagereq>

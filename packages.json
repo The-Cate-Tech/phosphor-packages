@@ -292,5 +292,11 @@
   "tag": "phosphor-search-v0.1.0",
   "file": "phosphor-search-0.1.0-1.el10.x86_64.rpm",
   "sha256": "2aa44b155fcd31bf407660b63ce2f90220ac380b5a20e592ca1ad7870625b352"
+ },
+ {
+  "app": "phosphor-sheets",
+  "tag": "phosphor-sheets-v0.1.1",
+  "file": "phosphor-sheets-0.1.1-1.el10.x86_64.rpm",
+  "sha256": "ce6db29a38dd92fb21cdf531c02c53b691049918e33ded7bdd1da021122a11c9"
  }
 ]
