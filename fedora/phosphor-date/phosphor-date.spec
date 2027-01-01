@@ -29,6 +29,8 @@ Requires:       gstreamer1-plugins-good
 Requires:       hicolor-icon-theme
 Requires:       rsms-inter-fonts
 BuildRequires:  rsms-inter-fonts
+# QR codes for pairing a phone. segno has no Fedora package yet; the copy is unmodified
+Provides:       bundled(python3dist(segno)) = 1.6.6
 # Only for Phosphor Link; not pulled in by itself
 Suggests:       tailscale
 

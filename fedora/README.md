@@ -8,12 +8,12 @@ Each app's own `packaging/rpm/` makes those.
 
 ## Ready for COPR and for a Fedora review
 
-Built on Fedora 45 from these specs, against Fedora's own libraries and crates, nothing vendored, with each app's tests
+Built on Fedora 45 from these specs, against Fedora's own libraries and crates. None vendors a crate; Date carries one small Python library. Each app's tests run
 in `%check`. Then all installed together on a second, fresh Fedora 45.
 
 | Package | Made with | Notes |
 |---|---|---|
-| phosphor-date 0.2.0 | Python, GTK 4 | the smallest; the best first review |
+| phosphor-date 0.2.0 | Python, GTK 4 | the smallest; the best first review. Carries `segno` (QR codes), which Fedora lacks, and declares it |
 | phosphor-terminal 0.2.2 | C, GTK 4, VTE | a fork of Ptyxis. Expect the question why Ptyxis itself doesn't do; README has the answer. Needs release 0.2.2 |
 | phosphor-lin2win 0.1.3 | Python, PySide6 | |
 | phosphor-climb 0.2.0 | Rust, GTK 4 | |

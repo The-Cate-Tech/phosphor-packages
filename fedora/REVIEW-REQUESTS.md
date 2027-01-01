@@ -22,8 +22,9 @@ Fedora Account System Username: FAS
 
 This is my first package and I need a sponsor. I am the upstream author.
 
-Pure Python with GTK 4 and libadwaita from Fedora, noarch, nothing bundled: the Inter font
-comes from rsms-inter-fonts. %check runs the program's self-test. Built in COPR: LINK
+Pure Python with GTK 4 and libadwaita from Fedora, noarch. The Inter font comes from rsms-inter-fonts. One library is
+carried: segno 1.6.6 (BSD-3-Clause, unmodified), for the QR code that pairs a phone, because Fedora doesn't have it. The
+spec declares it as bundled. If you prefer, I will package segno first. %check runs the program's self-test. Built in COPR: LINK
 
 Two things to say up front:
 - The program is written with AI assistance (Claude, by Anthropic), disclosed in AI-POLICY.md and in the commits. I am
