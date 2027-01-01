@@ -389,10 +389,11 @@ def build_index(packages, fpr):
     chosen, listings = [], []
     # A renamed app would otherwise be in the store and in @phosphor twice.
     gone = renamed(packages)
-    for group in sorted(g for g in {(p["app"], package_name(p)) for p in packages} if g[1] not in gone):
-        mine = [p for p in packages if (p["app"], package_name(p)) == group]
+    # One line of versions for each package name, whichever repository its entries name (P28).
+    for name in sorted({package_name(p) for p in packages} - gone):
+        mine = [p for p in packages if package_name(p) == name]
         chosen += evr_sorted(mine)[-KEEP:]
-        if group[0] == SETUP:           # not an app; its newest version is also the download on the web page
+        if name == SETUP:               # not an app; its newest version is also the download on the web page
             shutil.copy(fetch(chosen[-1]), WEB / f"{SETUP}.rpm")
             continue
         entry, bad, _ = listing(fetch(chosen[-1]))

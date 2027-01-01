@@ -19,9 +19,13 @@ and docs/ in it, and refuses a real clone). Set these first, as tests/store/READ
     TEST_SHOTS            optional: an address to use for the store pictures in place of the
                           app's own, for an app whose repo isn't public yet. Put the pictures
                           in COPY/docs/shots and pass $PHOSPHOR_REPO_SITE/shots.
+    TEST_APPS             optional: JSON that gives, for an RPM's file name, the repository name its
+                          entry in the list carries. Without it that is the package's own name.
+                          For an app whose repository was renamed (DECISIONS P28).
 """
 import importlib.machinery
 import importlib.util
+import json
 import os
 import shutil
 import subprocess
@@ -58,7 +62,7 @@ pp.WEB.mkdir(exist_ok=True)
 print("throwaway key:", fpr)
 
 pp.CACHE.mkdir(parents=True, exist_ok=True)
-packages = []
+packages, apps = [], json.loads(os.environ.get("TEST_APPS") or "{}")
 for rpm in rpms:
     name, version = pp.facts(rpm)
     print(f"\n{rpm.name}: what `phosphor-packages add` would say")
@@ -70,7 +74,7 @@ for rpm in rpms:
     served = pp.WEB / "files" / tag      # the index says the file is at FILES/tag/file
     served.mkdir(parents=True, exist_ok=True)
     shutil.copy(ready, served / rpm.name)
-    packages.append({"app": name, "tag": tag, "file": rpm.name, "sha256": pp.sha256(ready)})
+    packages.append({"app": apps.get(rpm.name, name), "tag": tag, "file": rpm.name, "sha256": pp.sha256(ready)})
 
 if os.environ.get("TEST_SHOTS"):
     real = pp.listing

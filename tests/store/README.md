@@ -116,3 +116,13 @@ rpm -q OLD-NAME NEW-NAME
 ```
 
 First used for Phosphor Docs 0.1.3 (`phosphor-doc-doc` to `phosphor-docs`, 2027-01-01).
+
+If the app's repository was renamed too, try it once more with two versions of the old package whose entries carry
+two repository names, as the real list may (P28). `TEST_APPS` sets that, and the catalogue must still hold the app once:
+
+```bash
+export TEST_APPS='{"old-1.0-1.el10.x86_64.rpm": "new-repo", "old-1.1-1.el10.x86_64.rpm": "old-repo"}'
+```
+
+An RPM taken from the live repository carries the real key's signature; take it off the copy first
+(`rpmsign --delsign COPY.rpm`), or the test's own signing stops.

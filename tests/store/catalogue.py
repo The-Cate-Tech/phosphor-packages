@@ -46,11 +46,14 @@ def main():
     packages = set(re.findall(r"<name>([^<]+)</name>", unpacked(get(BASE + parts["primary"])).decode()))
     archive = tarfile.open(fileobj=io.BytesIO(get(BASE + parts["appstream-icons"])))
     icons = {n.rsplit("/", 1)[-1] for n in archive.getnames()}
-    bad, addresses, listed = {}, [], set()
+    bad, addresses, listed, ids = {}, [], set(), {}
     for app in ET.fromstring(unpacked(get(BASE + parts["appstream"]))):
         package = app.findtext("pkgname") or app.findtext("id")
-        listed.add(package)
         problems = bad.setdefault(package, [])
+        if package in listed or app.findtext("id") in ids:
+            problems.append(f"listed more than once (app ID {app.findtext('id')}, also under {ids.get(app.findtext('id'), package)})")
+        listed.add(package)
+        ids.setdefault(app.findtext("id"), package)
         name = next((n.text for n in app.findall("name") if not n.attrib), "")
         remote = [i.text for i in app.findall("icon") if i.get("type") == "remote"]
         pictures = [i.text for i in app.iter("image") if i.get("type") in ("source", None)]

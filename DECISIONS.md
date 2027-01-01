@@ -104,3 +104,17 @@
   only `phosphor-docs` is left, and an old package alone stays listed. PackageKit 1.2.8 then updated a PC from the old
   package to the new one, and GNOME Software 47.5 and Discover 6.7.5 each showed one entry. Checked before the push for
   private details (names, addresses, host names, home paths, keys): none in the change.
+- **P28. One line of versions per package name** (2027-01-01, the same afternoon). P27 gave the old entry of Phosphor
+  Docs the repository's new name and left it at that. Minutes before the rename, 0.1.2 was added under the old
+  repository name, so the two versions of one package stood under two repository names. The index builder grouped
+  versions by repository and package name together, and at the next `add` (Phosphor Shield, 14:51) the store catalogue
+  and the web page listed Phosphor Doc-Docs twice, once from each version. dnf was not affected: the same two RPMs were
+  in the index as before. Now versions are grouped by the package's name alone, so what an entry says about its
+  repository can't split an app again; both entries carry the new repository name; and `tests/store/catalogue.py`,
+  which is run after every publish, reports an app that is listed more than once (it used to fold the two into one and
+  say ok). The mistake was Claude's: P27 was tested with one old version, and the case of two versions recorded under
+  two repository names wasn't thought of. Tested with `tests/store` on Rocky 10.3: the tool as it was, given the public
+  0.1.1 and 0.1.2 recorded as they were, lists the app twice; with the change, once; with 0.1.3 added, only
+  `phosphor-docs`. The live list put itself right at 15:13 the same day, when 0.1.3 was added and the old name left
+  (P27), so the app was listed twice for 22 minutes and this change needs no rebuild. It is here so that it can't
+  happen to the next renamed repository.
