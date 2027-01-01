@@ -142,7 +142,10 @@ Two things follow from this table:
   It takes effect when the index is next built: `git -C ~/Documents/phosphor-packages pull`, then
   `phosphor-packages rebuild`. (Pull first: `rebuild` loads its own code before it pulls.)
 
-## Fedora: on the roadmap, not started
+## Fedora: on the roadmap
+
+**2027-01-01:** items 2 and 4 have started. Spec files for eleven apps, a COPR recipe and the gap list are in
+[fedora/](fedora/README.md). Nothing was submitted, and no real Fedora desktop was used.
 
 Decided by Dennis on 2026-12-30: RHEL and its family stay the main target, because bringing enterprise Linux to
 ordinary users is the point of the suite. Fedora comes second and is tested when the hardware for it is set up.

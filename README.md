@@ -51,6 +51,14 @@ To check every app's entry after publishing: `python3 tests/store/catalogue.py`.
 An AppImage or tarball copy hides the RPM's menu entry and never updates. `rpm-only` lists such copies;
 `rpm-only --go` moves them into a dated folder in your home. It deletes nothing and leaves your data alone.
 
+## Fedora, EPEL and COPR
+
+Where each app stands, with spec files and the steps: [fedora/README.md](fedora/README.md).
+
+## AI assistance
+
+Written with AI assistance (Claude, by Anthropic). Dennis Godowsky decides what it does and answers for it. Details: [AI-POLICY.md](AI-POLICY.md).
+
 ## Licence
 
 This repository's own files are GPL-3.0-or-later, except the store listings in `listings/`, which are CC0-1.0 as each

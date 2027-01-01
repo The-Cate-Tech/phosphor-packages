@@ -85,3 +85,9 @@
   second. The rule and the three known gaps (Shot, Notes, Shield) are in SOFTWARE-MANAGERS.md. The web page and the
   README now name Discover next to GNOME Software. `tests/store/catalogue.py` checks every app's entry in the live
   repository: names, icons, and that every picture's address opens.
+- **P26. Fedora's packages have their own folder, `fedora/`** (2027-01-01). Spec files in Fedora's style for the eleven apps
+  that build on Fedora 45 from its own libraries and crates, with nothing vendored; two more in `fedora/waiting/` that need
+  something from Fedora first. They are kept here and not in the apps' repositories, because `rpmbuild -ta` needs exactly one
+  spec in a source archive. `.copr/Makefile` makes the source packages. `fedora/README.md` has the state of every app and the
+  order of the steps, `fedora/REVIEW-REQUESTS.md` the texts. This tool and the `rpm/` index never touch the folder. Written and
+  tested by Claude in containers; nothing was submitted.
