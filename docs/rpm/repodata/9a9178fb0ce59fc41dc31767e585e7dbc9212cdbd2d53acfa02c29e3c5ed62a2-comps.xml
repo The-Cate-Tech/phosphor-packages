@@ -43,6 +43,7 @@
       <packagereq type="mandatory">phosphor-terminal</packagereq>
       <packagereq type="mandatory">phosphor-text</packagereq>
       <packagereq type="mandatory">phosphor-traffic</packagereq>
+      <packagereq type="mandatory">phosphor-u</packagereq>
       <packagereq type="mandatory">phosphor-watch</packagereq>
     </packagelist>
   </group>
