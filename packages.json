@@ -304,5 +304,17 @@
   "tag": "phosphor-monitor-v0.1.1",
   "file": "phosphor-monitor-0.1.1-1.el10.x86_64.rpm",
   "sha256": "6374e6219af4843d23f28067c29c47f19542b6b6f266bf5593deed59da413260"
+ },
+ {
+  "app": "phosphor-doctor",
+  "tag": "phosphor-doctor-v0.2.2",
+  "file": "phosphor-doctor-0.2.2-1.el10.x86_64.rpm",
+  "sha256": "cce06282cd0e778b25256f6b6b5d1db3acaaf7e2ff39e8f77ec1713f4921548e"
+ },
+ {
+  "app": "phosphor-help",
+  "tag": "phosphor-help-v0.1.0",
+  "file": "phosphor-help-0.1.0-1.el10.x86_64.rpm",
+  "sha256": "0b7c03b51e3a2379f04b39580d7f012443b7bc62b7a02cc5f78cb0d83358ff4e"
  }
 ]
