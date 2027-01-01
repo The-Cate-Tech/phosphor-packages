@@ -352,5 +352,29 @@
   "tag": "phosphor-docs-v0.1.3",
   "file": "phosphor-docs-0.1.3-1.el10.x86_64.rpm",
   "sha256": "d7b79a73fdd3dc5e639be4c5aa138d51dc599e82c301766d07a27ab5f4f8156e"
+ },
+ {
+  "app": "phosphor-convert",
+  "tag": "phosphor-convert-v0.1.1",
+  "file": "phosphor-convert-0.1.1-1.el10.x86_64.rpm",
+  "sha256": "100e2614a3f13fd9cd80778a4e1c171f5ef9f23e1ed94bb8f66b9c265e622cce"
+ },
+ {
+  "app": "phosphor-film",
+  "tag": "phosphor-film-v0.2.2",
+  "file": "phosphor-film-0.2.2-1.el10.x86_64.rpm",
+  "sha256": "d5417e7e77c7d4d71e01817f31ccfbee9d3ba81b5fa26759923a3277308a7ef8"
+ },
+ {
+  "app": "pt",
+  "tag": "pt-v0.2.2",
+  "file": "phosphor-terminal-0.2.2-1.el10.x86_64.rpm",
+  "sha256": "cb5a75f7c6015cafdec31b3d92bfb91ea0c6483e1e87018b16825f4269425b0e"
+ },
+ {
+  "app": "phosphor-mic",
+  "tag": "phosphor-mic-v0.2.1",
+  "file": "phosphor-mic-0.2.1-1.el10.x86_64.rpm",
+  "sha256": "1c566a94a394fe59a46272c7881ed70bd78b9a7d598a729df2e5f8f670a6104e"
  }
 ]
