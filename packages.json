@@ -316,5 +316,11 @@
   "tag": "phosphor-help-v0.1.0",
   "file": "phosphor-help-0.1.0-1.el10.x86_64.rpm",
   "sha256": "0b7c03b51e3a2379f04b39580d7f012443b7bc62b7a02cc5f78cb0d83358ff4e"
+ },
+ {
+  "app": "phosphor-traffic",
+  "tag": "phosphor-traffic-v0.1.0",
+  "file": "phosphor-traffic-0.1.0-1.el10.x86_64.rpm",
+  "sha256": "2cb187d2d44ba55305096b4a5938273f60b8e384828effd95e5cf1e392a54d7f"
  }
 ]
