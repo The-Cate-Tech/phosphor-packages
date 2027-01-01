@@ -328,5 +328,11 @@
   "tag": "phosphor-u-desktop-v0.1.0",
   "file": "phosphor-u-0.1.0-1.el10.x86_64.rpm",
   "sha256": "edaaab89202848674064f861b6808ea8512cbda3c90fce43daf19acc64735b0a"
+ },
+ {
+  "app": "phosphor-vault",
+  "tag": "phosphor-vault-v0.1.0",
+  "file": "phosphor-vault-0.1.0-1.el10.x86_64.rpm",
+  "sha256": "30ed6aa5265f389120fb42b5c7f31b6666959b8bbd8f70bebcdd15a48d8cf988"
  }
 ]
