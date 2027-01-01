@@ -298,5 +298,11 @@
   "tag": "phosphor-sheets-v0.1.1",
   "file": "phosphor-sheets-0.1.1-1.el10.x86_64.rpm",
   "sha256": "ce6db29a38dd92fb21cdf531c02c53b691049918e33ded7bdd1da021122a11c9"
+ },
+ {
+  "app": "phosphor-monitor",
+  "tag": "phosphor-monitor-v0.1.1",
+  "file": "phosphor-monitor-0.1.1-1.el10.x86_64.rpm",
+  "sha256": "6374e6219af4843d23f28067c29c47f19542b6b6f266bf5593deed59da413260"
  }
 ]
