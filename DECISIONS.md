@@ -91,3 +91,16 @@
   spec in a source archive. `.copr/Makefile` makes the source packages. `fedora/README.md` has the state of every app and the
   order of the steps, `fedora/REVIEW-REQUESTS.md` the texts. This tool and the `rpm/` index never touch the folder. Written and
   tested by Claude in containers; nothing was submitted.
+- **P27. A replaced package name goes by name alone** (2027-01-01). Phosphor Doc-Docs became Phosphor Docs: the package
+  is `phosphor-docs`, and for the first time an app's repository was renamed together with its package. P14's rule looked
+  for the old name only among versions recorded under the same repository. Those are recorded under the old repository's
+  name, so both names would have stayed in the index, the store and `@phosphor`, with one app ID between them. Now a
+  package that any newer package says it replaces leaves, whichever repository its entry names. No package in the index
+  on that day would be treated differently (checked against the live index: only `lin2win` and `pt-term` are replaced
+  names, and both were gone already). The old entry in `packages.json` also carries the repository's new name,
+  `phosphor-docs`, so that a copy of this tool from before the change does the same. Tested with
+  `tests/store` on Rocky 10.3, with the last RPM under the old name and the first under the new: the tool as it was listed
+  both package names, twice in the store under one app ID, twice in `@phosphor` and twice on the web page; with the change
+  only `phosphor-docs` is left, and an old package alone stays listed. PackageKit 1.2.8 then updated a PC from the old
+  package to the new one, and GNOME Software 47.5 and Discover 6.7.5 each showed one entry. Checked before the push for
+  private details (names, addresses, host names, home paths, keys): none in the change.

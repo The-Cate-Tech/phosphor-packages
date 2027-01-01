@@ -370,11 +370,16 @@ def package_name(entry):
 
 
 def renamed(packages):
-    """(app, old name) of every package that a newer package of the same app says it replaces."""
+    """The names of packages that a newer package says it replaces.
+
+    By the package's name alone, whichever app's repository it came from (P27). An app whose
+    repository is renamed together with its package, as Phosphor Docs was, has its old versions
+    recorded under the old repository's name; matching on that too left both names in the index.
+    """
     old = set()
     for e in packages:
         replaces = run("rpm", "-qp", "--nosignature", "--qf", "[%{OBSOLETENAME}\n]", fetch(e), quiet=True).stdout.split()
-        old |= {(e["app"], n) for n in replaces if n != package_name(e)}
+        old |= {n for n in replaces if n != package_name(e)}
     return old
 
 
@@ -383,7 +388,8 @@ def build_index(packages, fpr):
 
     chosen, listings = [], []
     # A renamed app would otherwise be in the store and in @phosphor twice.
-    for group in sorted({(p["app"], package_name(p)) for p in packages} - renamed(packages)):
+    gone = renamed(packages)
+    for group in sorted(g for g in {(p["app"], package_name(p)) for p in packages} if g[1] not in gone):
         mine = [p for p in packages if (p["app"], package_name(p)) == group]
         chosen += evr_sorted(mine)[-KEEP:]
         if group[0] == SETUP:           # not an app; its newest version is also the download on the web page

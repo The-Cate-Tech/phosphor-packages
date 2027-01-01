@@ -100,3 +100,19 @@ the way Fedora's GNOME Software does.
 - In a test network that only lets https out, Fedora's `fedora-cisco-openh264` repository (plain http) stops every
   install. Add `--disablerepo=fedora-cisco-openh264`.
 - Never `pkill -f` with words that are also on your own command line.
+
+## A package that gets a new name
+
+Give `make-test-repo.py` the last RPM under the old name and the first under the new one. The copy must list only the new
+name: in the line it prints at the end the old file is still named (it is kept for going back), but
+`docs/rpm/repodata/*-primary.xml.gz`, the catalogue and `comps.xml` hold the new name alone. Then install the old RPM by
+hand on the test PC (`dnf -y install ./old.rpm`), refresh, and let the service update it:
+
+```bash
+LC_ALL=C pkcon -p refresh force
+LC_ALL=C pkcon -p get-updates
+LC_ALL=C pkcon -y -p update
+rpm -q OLD-NAME NEW-NAME
+```
+
+First used for Phosphor Docs 0.1.3 (`phosphor-doc-doc` to `phosphor-docs`, 2027-01-01).
