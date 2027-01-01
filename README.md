@@ -1,14 +1,15 @@
 # Phosphor packages
 
-One command, and the Phosphor apps show up in GNOME Software on Rocky, AlmaLinux and RHEL 10 and on Fedora
-(64-bit PCs), where you can install them and get their updates.
+One command, and the Phosphor apps show up in GNOME Software and in KDE's Discover on Rocky, AlmaLinux and RHEL 10
+and on Fedora (64-bit PCs), where you can install them and get their updates.
 
 ```
 sudo dnf install https://the-cate-tech.github.io/phosphor-packages/phosphor-repo.rpm
 ```
 
-Then open **Software** and search for **Phosphor**. If Software was already open, run `gnome-software --quit` and open
-it again. The first time, it can take a few minutes to fetch the list.
+Then open **Software** on GNOME or **Discover** on KDE and search for **Phosphor**. If it was already open, close it and
+open it again; GNOME's keeps running in the background, so run `gnome-software --quit` first. The first time, it can
+take a few minutes to fetch the list.
 
 Or install every app at once:
 
@@ -21,7 +22,7 @@ The first time, `dnf` shows the signing key and asks whether to trust it. Answer
 
 **The list of apps, with pictures of their icons:** https://the-cate-tech.github.io/phosphor-packages
 
-- **Updates** come with your other updates, in Software or with `sudo dnf upgrade`. The apps never check for updates
+- **Updates** come with your other updates, in Software or Discover, or with `sudo dnf upgrade`. The apps never check for updates
   themselves. Your system does, and that asks GitHub for the list of packages like any other repository. So that you
   don't wait a day for it, `phosphor-refresh` looks once an hour whether that list has changed (about 3 KB, nothing about
   you, not on metered connections). Off: `systemctl --user mask --now phosphor-refresh.timer`.
@@ -43,6 +44,7 @@ The first time, `dnf` shows the signing key and asks whether to trust it. Answer
 `phosphor-release APP --publish` runs `add` by itself. What a package needs: [STANDARDS.md](STANDARDS.md).
 Why it works this way: [DECISIONS.md](DECISIONS.md).
 To see an RPM in GNOME Software and KDE Discover before it is published: [tests/store/README.md](tests/store/README.md).
+To check every app's entry after publishing: `python3 tests/store/catalogue.py`.
 
 ## Only the RPMs
 

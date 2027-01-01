@@ -38,8 +38,8 @@ One main category in the desktop file. `appstreamcli validate` finds no errors o
 
 The full rule, with the reasons, is in [SOFTWARE-MANAGERS.md](SOFTWARE-MANAGERS.md). In short: an app's update check
 asks PackageKit, then dnf; it never accepts a key, installs anything or asks for a password to look; it opens Discover
-on KDE and GNOME Software elsewhere; and every release is checked in both stores. `audit` can't check this, so it is on
-the checklist in that file.
+on KDE and GNOME Software elsewhere; and every release is made for GNOME and KDE alike and waits until it has passed
+on both (Dennis, 2026-12-31). `audit` can't check this, so it is on the checklist in that file.
 
 ## Licensing
 

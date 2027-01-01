@@ -80,3 +80,8 @@
   0.1.0, because SOFTWARE-MANAGERS.md asks for this look before every release and each chat had been working it out
   again. `make-test-repo.py` refuses a real clone, so the throwaway key's name can't land in the real one. The same
   run gave the first Fedora results (Fedora 45, a container); they are in SOFTWARE-MANAGERS.md.
+- **P25. GNOME and KDE count the same** (Dennis, 2026-12-31). Everything that comes out for the suite is made for both,
+  because they are the two desktops most newcomers meet. A release waits until it has passed on both; before, KDE came
+  second. The rule and the three known gaps (Shot, Notes, Shield) are in SOFTWARE-MANAGERS.md. The web page and the
+  README now name Discover next to GNOME Software. `tests/store/catalogue.py` checks every app's entry in the live
+  repository: names, icons, and that every picture's address opens.

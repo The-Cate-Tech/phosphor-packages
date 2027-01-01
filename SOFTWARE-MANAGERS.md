@@ -7,6 +7,43 @@ and on KDE. Where Fedora's or Red Hat's own rules say something, their rule is o
 Phosphor Mic 0.2.1 is the reference: `src/ui.rs` (`ask_system`, `update_from_packagekit`, `update_from_dnf`,
 `open_software`) and its `docs/DECISIONS.md`, D-43.
 
+## GNOME and KDE count the same
+
+Decided by Dennis Godowsky on 2026-12-31: everything that comes out for the Phosphor suite is made for GNOME **and**
+KDE. They are the two desktops that most newcomers meet, and somebody new can't be expected to know that an app was
+only tried on the other one. Until then KDE was a target that came second.
+
+1. **Both or neither.** A release, new or updated, waits until it has passed on both. A feature that only one desktop
+   has gets its counterpart on the other, or the app says plainly, in its window, what to do there instead. It never
+   shows a switch that does nothing.
+2. **Listed in both stores:** found by "phosphor" in GNOME Software and in KDE Discover, with its own icon, its
+   pictures and the right version.
+3. **Works on both desktops:** it starts, opens files, opens other programs, and reads or changes settings. To know
+   which desktop is running, ask `XDG_CURRENT_DESKTOP`. That GNOME's settings are installed proves nothing: a PC can
+   have both desktops.
+4. **Written for both:** instructions name both stores.
+5. **Say what was tried.** TESTING names each desktop, and whether it was a real one or a container. "Not tried on
+   KDE" is an honest line there, and a reason to wait with the release, not to leave the line out.
+
+There is no separate GNOME or KDE repository to publish to. Both stores read the repositories that the PC has, so the
+one Phosphor repository serves both, and `dnf` too. What differs is how each shows it, which is why both are looked at.
+
+**Every app's entry, checked on 2026-12-31** with `tests/store/catalogue.py` against the live repository: all 33 apps
+have a name that starts with Phosphor, a summary, a launcher, an icon in the archive that both stores read, and icon
+and picture addresses that open.
+
+**Known to work only on GNOME** (found the same day by searching the code of every app for GNOME's settings and
+programs; not fixed yet, each goes into that app's next release):
+
+| App | What | On KDE now |
+|---|---|---|
+| Phosphor Shot 0.1.0 | The Print key opens Shot | Not offered where GNOME isn't installed. With both desktops installed, it changes GNOME's key and says it worked |
+| Phosphor Notes 0.1.0 | Super+Alt+N for a new note | The same |
+| Phosphor Shield 0.1.0 | Does the screen lock by itself? Does the PC log in without a password? | Says that it can only read GNOME's lock. The login check only reads GDM's file, not SDDM's |
+
+**Open:** Phosphor Petra Installer says that Rocky with GNOME is its only target. Whether it learns KDE or stays the
+one named exception is Dennis's decision.
+
 ## Why this exists
 
 An app's "Check for Updates" has to give the same answer as the software manager on that PC, or it is worse than having
@@ -67,7 +104,7 @@ a real Fedora desktop.
 |---|---|---|---|
 | GNOME Software | RHEL, Rocky, Alma 10 desktops | PackageKit, which uses dnf's library | Tested on Rocky 10.3: search, page, icon, pictures, updates (2026-12-23 to 12-27) |
 | GNOME Software | Fedora Workstation 44 and later | Its own dnf5 plugin, no longer PackageKit ([Fedora discussion](https://discussion.fedoraproject.org/t/about-gnome-softwares-integration-with-packagekit-and-dnf/191528)) | One test, in a container (2026-12-31, Fedora 45, GNOME Software 51.1): found by "phosphor", own icon, pictures, shown as installed. Not on a real desktop. `pkcon` may be missing or stale there, so step 3 answers. A third step that asks the dnf5 daemon is not written yet |
-| KDE Discover | Fedora KDE; RHEL family with KDE from EPEL | PackageKit (on Fedora 44 with a dnf5 backend, [Fedora change](https://fedoraproject.org/wiki/Changes/PackageKit-DNF5)), and the shared AppStream catalogue in /var/cache/swcatalog | Tested on Rocky 10.3 with Discover 6.7.5: found by name and summary (2026-12-30); own icon, version and pictures since the icon file was fixed, see below (2026-12-31, Phosphor Search, a test copy). One test on Fedora 45 in a container (Discover 6.8.4, PackageKit 1.4.1 with the dnf5 backend, 2026-12-31): the app's page with its icon, version and pictures |
+| KDE Discover | Fedora KDE; RHEL family with KDE from EPEL | PackageKit (on Fedora 44 with a dnf5 backend, [Fedora change](https://fedoraproject.org/wiki/Changes/PackageKit-DNF5)), and the shared AppStream catalogue in /var/cache/swcatalog | Tested on Rocky 10.3 with Discover 6.7.5 from the live repository (2026-12-31): search shows 33 Phosphor apps, and Phosphor Image's page has its icon, pictures, version and Install button. Nobody clicked; no real KDE desktop |
 | Cockpit (web console, "Software updates") | RHEL family servers | PackageKit | Not tested. It lists package updates by name; needs nothing from us |
 | `dnf` in a terminal | everywhere | directly | Tested throughout on Rocky 10.3. Fedora 45's dnf5: one test in a container (2026-12-31): it installed Phosphor Search from a signed test copy of this repository, with the key and signature checks on |
 | dnfdragora | some Fedora spins | a dnf service | Not checked |
@@ -157,11 +194,12 @@ Before a change to any Phosphor app is released:
    same release. No release is made only for this.
 2. **Looking costs nothing.** Nothing the app does to *look* (updates, status, hardware) asks for a password, accepts
    a key or installs anything.
-3. **Both stores.** Check the listing in GNOME Software **and** in KDE Discover (Rocky 10 with `plasma-discover` from
+3. **Both stores, or it doesn't go out.** Check the listing in GNOME Software **and** in KDE Discover (Rocky 10 with `plasma-discover` from
    EPEL is enough): found by "phosphor", own icon, pictures, the right version. `tests/store/README.md` has the steps
    for doing this before the app is published, on a machine without a screen.
-4. **Both desktops.** Anything that opens another program (software manager, file manager, settings) has a KDE
-   answer as well as a GNOME one, and a plain fallback.
+4. **Both desktops, or it doesn't go out.** Anything that opens another program (software manager, file manager,
+   settings) or touches the desktop's own settings has a KDE answer as well as a GNOME one, and a plain fallback. See
+   "GNOME and KDE count the same" above.
 5. **Standard repositories only.** Requires from BaseOS and AppStream, as STANDARDS.md says.
 6. **Fedora's rules.** The spec and the sources follow Fedora's packaging guidelines where they speak. (A gap list for
    the suite against the current guidelines is to be written; until then this item means: don't add anything a

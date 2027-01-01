@@ -12,14 +12,15 @@ button:focus-visible,a:focus-visible{outline:2px solid #8ab4ff;outline-offset:2p
 ul.apps{list-style:none;padding:0}ul.apps li{display:flex;gap:1rem;align-items:flex-start;padding:1rem 0;border-top:1px solid #1f2430}img{flex:none}
 </style></head><body>
 <h1>Phosphor apps</h1>
-<p>Free, open source, no telemetry. Add this repository once and the apps appear in GNOME Software next to
+<p>Free, open source, no telemetry. Add this repository once and the apps appear in GNOME Software or KDE's Discover next to
 everything else, where you can install them and get their updates. For Rocky, AlmaLinux and RHEL 10, and Fedora, on 64-bit PCs.</p>
 
 <h2>Add it</h2>
 <p>Paste this into a terminal:</p>
 <div class="cmd"><pre>sudo dnf install @SITE@/phosphor-repo.rpm</pre></div>
-<p>Now open <strong>Software</strong> and search for <strong>Phosphor</strong>. The first time, it can take a few minutes to
-fetch the list. If Software was already open, run <code>gnome-software --quit</code> and open it again.</p>
+<p>Now open your software store, <strong>Software</strong> on GNOME or <strong>Discover</strong> on KDE, and search for
+<strong>Phosphor</strong>. The first time, it can take a few minutes to fetch the list. If the store was already open, close it
+and open it again. GNOME's keeps running in the background, so run <code>gnome-software --quit</code> first.</p>
 
 <h2>Or install everything at once</h2>
 <p>After adding it, on any Rocky, Alma, RHEL or Fedora computer:</p>
@@ -31,7 +32,7 @@ fetch the list. If Software was already open, run <code>gnome-software --quit</c
 <ul class="apps">@APPS@</ul>
 
 <h2>Updates</h2>
-<p>They arrive with your other updates, in Software or with <code>sudo dnf upgrade</code>. New versions show up
+<p>They arrive with your other updates, in Software or Discover, or with <code>sudo dnf upgrade</code>. New versions show up
 within about an hour: your system looks whether the list has changed, and sends nothing about you. To go back one version: <code>sudo dnf downgrade</code> and the package name.</p>
 
 <h2>Remove it</h2>

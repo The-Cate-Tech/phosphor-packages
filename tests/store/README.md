@@ -10,6 +10,9 @@ installs through the software manager's own service with the signature checks on
 What it can't show: a real desktop, a real person clicking, the live repository, an update from one version to the
 next (give it two RPMs of the same app for that), and the pictures at their real addresses when `TEST_SHOTS` is used.
 
+After publishing, `python3 tests/store/catalogue.py` checks the entries of every app in the live repository, without a
+store: names, icons, and that every picture's address opens.
+
 ## How it works
 
 `make-test-repo.py` builds a copy of this repository that holds only the RPMs you give it, with the repository
