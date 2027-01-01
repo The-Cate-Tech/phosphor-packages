@@ -15,6 +15,7 @@
       <packagereq type="mandatory">phosphor-date</packagereq>
       <packagereq type="mandatory">phosphor-disk</packagereq>
       <packagereq type="mandatory">phosphor-doc-doc</packagereq>
+      <packagereq type="mandatory">phosphor-doc-doc</packagereq>
       <packagereq type="mandatory">phosphor-doctor</packagereq>
       <packagereq type="mandatory">phosphor-drivers</packagereq>
       <packagereq type="mandatory">phosphor-fi</packagereq>
