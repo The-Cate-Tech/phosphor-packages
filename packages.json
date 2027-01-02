@@ -382,5 +382,11 @@
   "tag": "phosphor-v0.21.0",
   "file": "phosphor-local-ai-0.21.0-1.el10.x86_64.rpm",
   "sha256": "0e571c06801bc56a1a89159281d32636ca40f7b354d38629686f1984c6492f04"
+ },
+ {
+  "app": "phosphor-film",
+  "tag": "phosphor-film-v0.3.0",
+  "file": "phosphor-film-0.3.0-1.el10.x86_64.rpm",
+  "sha256": "7fde38767562e1ab3e179be480259ad12ba24a858f64f72d050509c971f74dcb"
  }
 ]
