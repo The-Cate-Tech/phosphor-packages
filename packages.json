@@ -466,5 +466,11 @@
   "tag": "phosphor-show-v0.1.1",
   "file": "phosphor-show-0.1.1-1.el10.x86_64.rpm",
   "sha256": "2bb83e6f0d0dcacbf3805de72099b1b8597d8ffa0b7249f68503b06fdc858667"
+ },
+ {
+  "app": "phosphor-mod",
+  "tag": "phosphor-mod-v0.1.0",
+  "file": "phosphor-mod-0.1.0-1.el10.x86_64.rpm",
+  "sha256": "1e47f57f23d2623eff9b63fd87cb0b72a9d84935c9804917beb847264ddf0ec7"
  }
 ]

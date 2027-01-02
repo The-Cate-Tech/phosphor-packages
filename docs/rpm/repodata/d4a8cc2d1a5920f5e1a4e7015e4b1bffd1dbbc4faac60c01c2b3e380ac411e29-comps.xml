@@ -25,6 +25,7 @@
       <packagereq type="mandatory">phosphor-lin2win</packagereq>
       <packagereq type="mandatory">phosphor-local-ai</packagereq>
       <packagereq type="mandatory">phosphor-mic</packagereq>
+      <packagereq type="mandatory">phosphor-mod</packagereq>
       <packagereq type="mandatory">phosphor-monitor</packagereq>
       <packagereq type="mandatory">phosphor-network</packagereq>
       <packagereq type="mandatory">phosphor-notes</packagereq>
