@@ -80,13 +80,20 @@ What the chosen option costs: PackageKit answers from its cache, so the answer c
 
 1. **Only when the app runs from the RPM**, and only when the person clicks. The AppImage, the Flatpak and source
    builds update by their own means.
-2. **Ask PackageKit first:** `pkcon -p get-updates`, with `LC_ALL=C` and no standard input. Exit code 5: nothing is
-   waiting. Exit code 0: updates are listed, one per line, as `Kind  NAME-VERSION-RELEASE.ARCH (repository)`. Ours is
-   the word that starts with `PACKAGE-` followed by a digit; cut the architecture off the end.
-3. **Where that isn't there or fails, ask dnf:** `dnf -q --assumeno check-update --refresh PACKAGE`, with
-   `LC_ALL=C`, across all enabled repositories. 0: newest. 100: an update, version in the second column. If dnf's
-   messages contain "GPG" or "Ignoring repositories", it skipped a repository: say "couldn't check from this account".
+2. **Ask PackageKit first:** `pkcon -p get-updates`, with `LC_ALL=C` and no standard input. Updates are listed one
+   per line, as `Kind  NAME-VERSION-RELEASE.ARCH (repository)`. Ours is the word that starts with `PACKAGE-` followed
+   by a digit; cut the architecture off the end. **Don't believe the exit code by itself** (corrected 2027-01-01): it
+   is 0 when the service can't be reached, and 5 both for "no updates" and for a repository it couldn't read. "Newest"
+   needs all three: exit code 0 or 5, the line `Status: Finished`, and no message about a failure.
+3. **Where that gives no clear answer, ask dnf:** `dnf --assumeno check-update --refresh PACKAGE`, with `LC_ALL=C`,
+   the Phosphor repository first and then all enabled ones. **Without `-q`:** it hides the line "Ignoring
+   repositories". 100 with our package listed: an update, version in the second column. If the messages say that a
+   repository couldn't be read (dnf 4 names it; dnf 5 marks the trouble with `>>>`), say "couldn't check".
    **Never turn a skipped repository into "newest".**
+   Both corrections were measured with Phosphor Local AI 0.21.0 on Rocky 10.3 (PackageKit 1.2.8, dnf 4.20) and Fedora
+   45 (PackageKit 1.4.1, dnf 5.4). The code to copy, with the recorded answers as its tests, is `update_check.rs` in
+   phosphor-disk (Rust) and `updates.py` in phosphor-show (Python). One case stays open: on Fedora, with the
+   repository's key file missing, PackageKit says "no updates" and nothing else.
 4. **Never** `-y`, never accept a key, never install, never ask for a password just to look, never ask GitHub (it can
    be ahead of the repository).
 5. **To install, open the software manager's updates page:** `plasma-discover --mode update` on KDE (when
