@@ -460,5 +460,11 @@
   "tag": "phosphor-burn-v0.2.1",
   "file": "phosphor-burn-0.2.1-1.el10.x86_64.rpm",
   "sha256": "ecd891847468d1e415e923e4835c1d280df2ac50cb68ea78eaaa5911575185c1"
+ },
+ {
+  "app": "phosphor-show",
+  "tag": "phosphor-show-v0.1.1",
+  "file": "phosphor-show-0.1.1-1.el10.x86_64.rpm",
+  "sha256": "2bb83e6f0d0dcacbf3805de72099b1b8597d8ffa0b7249f68503b06fdc858667"
  }
 ]
