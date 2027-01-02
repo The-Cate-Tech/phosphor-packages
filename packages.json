@@ -394,5 +394,65 @@
   "tag": "phosphor-react-v0.1.2",
   "file": "phosphor-react-0.1.2-1.el10.x86_64.rpm",
   "sha256": "e0eba33799dc83bdf2d2dd05a316cd93da7a5bc76a03d2cda8e894ee08058d6e"
+ },
+ {
+  "app": "phosphor-climb",
+  "tag": "phosphor-climb-v0.2.1",
+  "file": "phosphor-climb-0.2.1-1.el10.x86_64.rpm",
+  "sha256": "80ff5f3dceec1ae770e60c1d8ee8b06e60a585fd75f31f66de6700c095c975e2"
+ },
+ {
+  "app": "phosphor-disk",
+  "tag": "phosphor-disk-v0.1.1",
+  "file": "phosphor-disk-0.1.1-1.el10.x86_64.rpm",
+  "sha256": "701d3005b6dbc7b85be3de1a5440cce4c970e98aff12f8eac0da044f339dba76"
+ },
+ {
+  "app": "phosphor-drivers",
+  "tag": "phosphor-drivers-v0.2.1",
+  "file": "phosphor-drivers-0.2.1-1.el10.x86_64.rpm",
+  "sha256": "411934e13881d3b114d82c0d72843cd97549de14718faf435a6945300c562a0f"
+ },
+ {
+  "app": "phosphor-host",
+  "tag": "phosphor-host-v0.1.1",
+  "file": "phosphor-host-0.1.1-1.el10.x86_64.rpm",
+  "sha256": "9396e86542096f540f6465938ec5d6078e228bf69d26cbbd34f76877d7a95c2b"
+ },
+ {
+  "app": "phosphor-notes",
+  "tag": "phosphor-notes-v0.1.1",
+  "file": "phosphor-notes-0.1.1-1.el10.x86_64.rpm",
+  "sha256": "494bf8fcf769cdad2d862a6b8adce32fe5959488131b24fe4599f126d79e7251"
+ },
+ {
+  "app": "phosphor-rewind",
+  "tag": "phosphor-rewind-v0.2.1",
+  "file": "phosphor-rewind-0.2.1-1.el10.x86_64.rpm",
+  "sha256": "c64ccd0f3d2668678c7210c7c3694d8979339e2aa844574ff2cb067992a8e982"
+ },
+ {
+  "app": "phosphor-scan",
+  "tag": "phosphor-scan-v0.1.2",
+  "file": "phosphor-scan-0.1.2-1.el10.x86_64.rpm",
+  "sha256": "ede750eee9ca73b245d01c9d64e6e60ec952b1e6934c9cd3cab6a9aaca9f381b"
+ },
+ {
+  "app": "phosphor-share",
+  "tag": "phosphor-share-v0.1.1",
+  "file": "phosphor-share-0.1.1-1.el10.x86_64.rpm",
+  "sha256": "086970da72d184bb050035129c4e98ff2dbd449f2b5d19ab19aab6201ce87a6c"
+ },
+ {
+  "app": "phosphor-shot",
+  "tag": "phosphor-shot-v0.1.1",
+  "file": "phosphor-shot-0.1.1-1.el10.x86_64.rpm",
+  "sha256": "524e49723e26d9c519817c42c50424bc095ceef970dff967d4c9fe0e3045ae3b"
+ },
+ {
+  "app": "phosphor-watch",
+  "tag": "phosphor-watch-v0.2.1",
+  "file": "phosphor-watch-0.2.1-1.el10.x86_64.rpm",
+  "sha256": "abea739df853d1bbc8e3e87e6ec0d137966a3a89136f54365ada20d09d568005"
  }
 ]
