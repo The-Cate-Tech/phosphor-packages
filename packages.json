@@ -388,5 +388,11 @@
   "tag": "phosphor-film-v0.3.0",
   "file": "phosphor-film-0.3.0-1.el10.x86_64.rpm",
   "sha256": "7fde38767562e1ab3e179be480259ad12ba24a858f64f72d050509c971f74dcb"
+ },
+ {
+  "app": "phosphor-react",
+  "tag": "phosphor-react-v0.1.2",
+  "file": "phosphor-react-0.1.2-1.el10.x86_64.rpm",
+  "sha256": "e0eba33799dc83bdf2d2dd05a316cd93da7a5bc76a03d2cda8e894ee08058d6e"
  }
 ]
