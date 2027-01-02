@@ -454,5 +454,11 @@
   "tag": "phosphor-watch-v0.2.1",
   "file": "phosphor-watch-0.2.1-1.el10.x86_64.rpm",
   "sha256": "abea739df853d1bbc8e3e87e6ec0d137966a3a89136f54365ada20d09d568005"
+ },
+ {
+  "app": "phosphor-burn",
+  "tag": "phosphor-burn-v0.2.1",
+  "file": "phosphor-burn-0.2.1-1.el10.x86_64.rpm",
+  "sha256": "ecd891847468d1e415e923e4835c1d280df2ac50cb68ea78eaaa5911575185c1"
  }
 ]
